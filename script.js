@@ -361,7 +361,7 @@ if (aboutTerminalTarget) {
       id: 'testi-body-2',
       name: 'Developer ',
       role: 'Classmate',
-      quote: 'Fast learner, good communicator, solid developer.',
+      quote: 'Fast learner, good communicator, very solid developer.',
     },
   ];
 
