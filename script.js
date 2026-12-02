@@ -521,6 +521,31 @@ const stackData = [
     tags: ['Web App', 'Community', 'Announcements', 'Incident Reports'],
     link: '#'
   }
+    ,
+  {
+    num: '05',
+    title: 'Act 01 — Bento',
+    desc: 'YOUR DESCRIPTION HERE.',
+    img: 'static/act01.jpg',
+    tags: ['HTML', 'CSS'],
+    link: 'https://github.com/Patdu-G/Academics/tree/main/Act_01_Bento'
+  },
+  {
+    num: '06',
+    title: 'Act 02',
+    desc: 'YOUR DESCRIPTION HERE.',
+    img: 'static/act02.jpg',
+    tags: ['HTML', 'CSS'],
+    link: 'https://github.com/Patdu-G/Academics/tree/main/Act_02'
+  },
+  {
+    num: '07',
+    title: 'Midterms',
+    desc: 'YOUR DESCRIPTION HERE.',
+    img: 'static/midterms.jpg',
+    tags: ['HTML', 'CSS', 'JavaScript'],
+    link: 'https://github.com/Patdu-G/Academics/tree/main/midterms'
+  }
 ];
 
 let stackIndex = 0;
