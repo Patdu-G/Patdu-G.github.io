@@ -1181,3 +1181,52 @@ footer {
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+.stack-qr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+}
+.stack-qr img {
+  width: 96px;
+  height: 96px;
+  padding: 6px;
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid var(--border-lit);
+}
+.stack-qr-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* ── MODAL: title + QR only, centered ──────────────────── */
+.stack-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.stack-modal-body #detail-num,
+.stack-modal-body #detail-desc,
+.stack-modal-body #detail-tags,
+.stack-modal-body #detail-link {
+  display: none;
+}
+
+.stack-modal-body .stack-qr {
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.stack-modal-body .stack-qr img {
+  width: 170px;
+  height: 170px;
+  padding: 10px;
+}
