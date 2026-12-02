@@ -528,7 +528,7 @@ const stackData = [
     desc: 'YOUR DESCRIPTION HERE.',
     img: 'static/act01.jpg',
     tags: ['HTML', 'CSS'],
-    link: 'https://github.com/Patdu-G/Academics/tree/main/Act_01_Bento'
+    link: 'https://patdu-g.github.io/Academics/Act_01_Bento/'
   },
   {
     num: '06',
@@ -536,7 +536,7 @@ const stackData = [
     desc: 'YOUR DESCRIPTION HERE.',
     img: 'static/act02.jpg',
     tags: ['HTML', 'CSS'],
-    link: 'https://github.com/Patdu-G/Academics/tree/main/Act_02'
+    link: 'https://patdu-g.github.io/Academics/Act_02/'
   },
   {
     num: '07',
@@ -544,7 +544,7 @@ const stackData = [
     desc: 'YOUR DESCRIPTION HERE.',
     img: 'static/midterms.jpg',
     tags: ['HTML', 'CSS', 'JavaScript'],
-    link: 'https://github.com/Patdu-G/Academics/tree/main/midterms'
+    link: 'https://patdu-g.github.io/Academics/midterms/'
   }
 ];
 
