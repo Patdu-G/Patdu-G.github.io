@@ -1,4 +1,4 @@
-﻿
+
 /* ── NAVBAR SCROLL ─────────────────────────────────────── */
 const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
@@ -83,8 +83,8 @@ document.querySelectorAll('.skill-filter-btn').forEach(btn => {
 /* ── CONTACT FORM ──────────────────────────────────────── */
 function handleFormSubmit(btn) {
   btn.textContent = 'Message Sent ✓';
-  btn.style.background = '#1a3a2a';
-  btn.style.color = '#4ade80';
+  btn.style.background = '#8DA65C';
+  btn.style.color = '#26301B';
   btn.style.cursor = 'default';
   setTimeout(() => {
     btn.textContent = 'Send Message →';
@@ -379,7 +379,7 @@ if (aboutTerminalTarget) {
     ];
   }
 
-  function runTermineal(bodyEl, sequence, onDone) {
+  function runTerminal(bodyEl, sequence, onDone) {
     let li = 0, ci = 0, cursorEl = null, msgSpan = null;
 
     function removeCursor() {
@@ -588,17 +588,58 @@ function buildMarquee() {
 }
 
 function setProjectView(view) {
+  document.getElementById('projects-index-view').style.display = view === 'index' ? '' : 'none';
   document.getElementById('projects-grid-view').style.display = view === 'grid' ? '' : 'none';
   document.getElementById('projects-stack-view').style.display = view === 'stack' ? '' : 'none';
+  document.getElementById('btn-index').classList.toggle('active', view === 'index');
   document.getElementById('btn-grid').classList.toggle('active', view === 'grid');
   document.getElementById('btn-stack').classList.toggle('active', view === 'stack');
+  if (view === 'index') buildProjectIndex();
   if (view === 'grid') buildMarquee();
   if (view === 'stack') renderStack();
 }
 
+/* ── PROJECT INDEX (editorial table of contents) ───────── */
+function buildProjectIndex() {
+  const list = document.getElementById('project-index');
+  if (!list || list.dataset.built === '1') return;
+  const preview = document.getElementById('index-preview');
+  const previewImg = preview ? preview.querySelector('img') : null;
 
-document.addEventListener('DOMContentLoaded', buildMarquee);
-if (document.readyState !== 'loading') buildMarquee();
+  list.innerHTML = stackData.map((p, i) => {
+    const num = p.num.split('/')[0].trim();
+    const featured = /FEATURED/i.test(p.num) ? '<span class="index-feat">&#9733; Featured</span>' : '';
+    return (
+      '<li>' +
+      '<button type="button" class="index-row" data-index="' + i + '" onclick="openStackDetail(' + i + ')">' +
+      '<span class="index-num">' + num + '</span>' +
+      '<span class="index-title">' + p.title + featured + '</span>' +
+      '<span class="index-tags">' + p.tags.join(' · ') + '</span>' +
+      '<span class="index-arrow"><i class="bi bi-arrow-right"></i></span>' +
+      '</button>' +
+      '</li>'
+    );
+  }).join('');
+  list.dataset.built = '1';
+
+  if (!preview || !previewImg) return;
+  list.querySelectorAll('.index-row').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      previewImg.src = stackData[row.dataset.index].img;
+      previewImg.alt = stackData[row.dataset.index].title + ' preview';
+      preview.classList.add('visible');
+    });
+    row.addEventListener('mouseleave', () => preview.classList.remove('visible'));
+  });
+  list.addEventListener('mousemove', (e) => {
+    preview.style.left = (e.clientX + 170) + 'px';
+    preview.style.top = e.clientY + 'px';
+  });
+}
+
+
+document.addEventListener('DOMContentLoaded', () => { buildProjectIndex(); buildMarquee(); });
+if (document.readyState !== 'loading') { buildProjectIndex(); buildMarquee(); }
 
 function renderStack() {
   const cards = document.querySelectorAll('.stack-card');
@@ -646,7 +687,7 @@ function openStackDetail(index) {
   const qrWrap = document.getElementById('detail-qr-wrap');
   const qrImg = document.getElementById('detail-qr');
   if (/^https?:\/\//i.test(d.link)) {
-    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&color=080c12&bgcolor=ffffff&data=' + encodeURIComponent(d.link);
+    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&color=26301b&bgcolor=ffffff&data=' + encodeURIComponent(d.link);
     qrWrap.style.display = '';
   } else {
     qrImg.removeAttribute('src');
@@ -661,3 +702,7 @@ function closeStackDetail() {
   document.getElementById('stack-modal-overlay').classList.remove('active');
   document.body.style.overflow = '';
 }
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeStackDetail();
+});

@@ -1,887 +1,752 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Patrio Gabriel Patdu — Developer</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patrio Gabriel Patdu — Developer</title>
 
+  <link rel="icon" type="image/svg+xml" href="static/logos.svg" />
 
-    <link rel="icon" type="image/svg+xml" href="static/logos.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap"
-        rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
-
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-
-    <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
 
-
-    <nav id="navbar">
-        <div class="container d-flex align-items-center justify-content-between">
-            <a href="#hero" class="nav-brand">pgp.dev<span class="blink">_</span></a>
-            <div class="d-none d-md-flex gap-4">
-                <a href="#about" class="nav-link-item">About</a>
-                <a href="#skills" class="nav-link-item">Skills</a>
-                <a href="#projects" class="nav-link-item">Projects</a>
-                <a href="#testimonials" class="nav-link-item">Testimonials</a>
-                <a href="#contact" class="nav-link-item">Contact</a>
-            </div>
-            <a href="static/cv.pdf" class="btn-ghost-cyan d-none d-md-inline-block" id="resume-btn" download>
-                      <i class="bi bi-download me-1"></i> Resume
-                  </a>
-        </div>
-    </nav>
-
-
-<section id="hero">
-    <div class="hero-grid-bg"></div>
-    <div class="container position-relative">
-        <div class="row align-items-center">
-
-
-            <div class="col-lg-7">
-                <div class="hero-tag">Student Developer — Philippines</div>
-                <h1 class="hero-name">
-                    Patrio<br>Gabriel<br><span class="cyan-accent">Patdu.</span>
-                </h1>
-                <p class="hero-role">
-                    <span id="typed-role"></span><span class="blink">|</span>
-                </p>
-                <p class="hero-desc">
-                   Patrio Gabriel Patdu | Cybersecurity-focused developer with hands-on experience in backend systems, web development, and networking. I approach security from a developer's perspective—understanding both how to build and how to break. Always learning, always building.
-                </p>
-                <div class="d-flex flex-wrap gap-3">
-                    <a href="#projects" class="btn-primary-cyan">View My Work</a>
-                    <a href="#contact" class="btn-ghost-cyan">Get In Touch</a>
-                </div>
-
-                <div class="hero-stats row g-4 mt-2">
-                    <div class="col-auto">
-                        <div class="stat-num">4+</div>
-                        <div class="stat-label">Projects Built</div>
-                    </div>
-                    <div class="col-auto">
-                        <div class="stat-num">2+</div>
-                        <div class="stat-label">Years Learning</div>
-                    </div>
-                    <div class="col-auto">
-                        <div class="stat-num">∞</div>
-                        <div class="stat-label">Lines to Write</div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="col-lg-5 d-flex align-items-center justify-content-center mt-4 mt-lg-0 reveal">
-                <div class="hero-terminal">
-                    <div class="terminal-bar">
-                        <div class="terminal-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="terminal-title">pgp@dev ~ bash</span>
-                    </div>
-                    <div class="terminal-body" id="terminal-body"></div>
-                </div>
-            </div>
-
-        </div>
+  <!-- ══ MASTHEAD ═══════════════════════════════════════════ -->
+  <nav id="navbar">
+    <div class="container-wide d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-baseline gap-3">
+        <a href="#hero" class="nav-brand">pgp.dev<span class="blink">_</span></a>
+        <span class="nav-issue d-none d-lg-inline">Issue Nº 03 · Portfolio</span>
+      </div>
+      <div class="nav-links d-none d-md-flex">
+        <a href="#about" class="nav-link-item">About</a>
+        <a href="#skills" class="nav-link-item">Skills</a>
+        <a href="#projects" class="nav-link-item">Projects</a>
+        <a href="#testimonials" class="nav-link-item">Testimonials</a>
+        <a href="#contact" class="nav-link-item">Contact</a>
+      </div>
+      <a href="static/cv.pdf" class="btn-pill btn-pill-ghost btn-pill-sm d-none d-md-inline-flex" id="resume-btn" download>
+        <i class="bi bi-download"></i> Resume
+      </a>
     </div>
-</section>
+  </nav>
 
+  <!-- ══ HERO ═══════════════════════════════════════════════ -->
+  <section id="hero">
+    <div class="container-wide">
 
-    <section id="about">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-4 d-flex justify-content-center align-items-center reveal">
-                    <div class="about-img-wrap ">
-                        
-                            <div class="card-deck-wrap" id="photo-card" onclick="cyclePhoto()">
+      <div class="hero-meta">
+        <span class="hero-tag">Student Developer — Philippines</span>
+        <span class="d-none d-md-inline">Vol. 01 / Feature</span>
+        <span class="d-none d-sm-inline">PUP · BSIT</span>
+      </div>
 
+      <h1 class="hero-name">
+        Patrio Gabriel<br><em class="accent">Patdu.</em>
+      </h1>
 
-                                <div class="deck-shadow deck-shadow-2"></div>
-                                <div class="deck-shadow deck-shadow-1"></div>
+      <div class="rule"></div>
 
-
-                                <div class="flip-card" id="flip-card">
-                                    <div class="flip-card-inner" id="flip-inner">
-                                        <div class="flip-card-front">
-                                            <img id="photo-front" src="static/img.jpg" alt="Patrio Gabriel Patdu" />
-                                        </div>
-                                        <div class="flip-card-back">
-                                            <img id="photo-back" src="static/img2.jpg" alt="Patrio Gabriel Patdu" />
-                                        </div>
-                                    </div>
-                                </div>
-
-
-                                <div class="position-absolute bottom-0 end-0 m-2">
-                                    <span class="badge bg-dark border border-secondary"
-                                        style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em;">
-                                        <i class="bi bi-arrow-repeat me-1"></i>click to flip
-                                    </span>
-                                </div>
-
-
-                                <div class="position-absolute top-0 start-0 m-2">
-                                    <span class="badge bg-dark border border-secondary" id="photo-counter"
-                                        style="font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.08em;">
-                                        1 / 3
-                                    </span>
-                                </div>
-
-                            </div>
-                        
-                    </div>
-                </div>
-                <div class="col-lg-8 reveal">
-                    <div class="section-label">// 01 — about me</div>
-                    <h2 class="section-title">Who I Am</h2>
-                    <div class="divider"></div>
-                    
-
-<div class="about-terminal mt-4">
-    <div class="terminal-bar">
-        <div class="terminal-dots">
-            <span class="dot red"></span>
-            <span class="dot yellow"></span>
-            <span class="dot green"></span>
+      <div class="row g-5 hero-intro">
+        <div class="col-lg-5">
+          <p class="hero-role">
+            — <span id="typed-role"></span><span class="blink">|</span>
+          </p>
+          <p class="hero-desc">
+            Patrio Gabriel Patdu | Cybersecurity-focused developer with hands-on experience in backend systems, web development, and networking. I approach security from a developer's perspective—understanding both how to build and how to break. Always learning, always building.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#projects" class="btn-pill">View My Work <i class="bi bi-arrow-down-right"></i></a>
+            <a href="#contact" class="btn-pill btn-pill-ghost">Get In Touch</a>
+          </div>
         </div>
-        <span class="terminal-title">about_me.sh</span>
+
+        <div class="col-sm-5 col-lg-3">
+          <div class="hero-stats">
+            <div class="stat">
+              <div class="stat-num">4+</div>
+              <div class="stat-label">Projects Built</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">2+</div>
+              <div class="stat-label">Years Learning</div>
+            </div>
+            <div class="stat">
+              <div class="stat-num">∞</div>
+              <div class="stat-label">Lines to Write</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-sm-7 col-lg-4 reveal">
+          <div class="hero-terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">pgp@dev ~ bash</span>
+            </div>
+            <div class="terminal-body" id="terminal-body"></div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="terminal-body" id="about-terminal-body"></div>
-</div>
-                    </div>
-                </div>
-            </div>
+  </section>
+
+  <!-- ══ BAND ═══════════════════════════════════════════════ -->
+  <div class="band" aria-hidden="true">
+    <div class="band-track"><span>HTML ✶ CSS ✶ Bootstrap ✶ JavaScript ✶ PHP ✶ MySQL ✶ C++ ✶ Python ✶ Figma ✶ Git ✶ </span><span>HTML ✶ CSS ✶ Bootstrap ✶ JavaScript ✶ PHP ✶ MySQL ✶ C++ ✶ Python ✶ Figma ✶ Git ✶ </span></div>
+  </div>
+
+  <!-- ══ ABOUT ══════════════════════════════════════════════ -->
+  <section id="about">
+    <div class="container-wide">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-label">01 — about me</div>
+          <h2 class="section-title">Who I <em>Am</em></h2>
         </div>
-    </section>
+        <span class="section-meta">p. 01</span>
+      </div>
 
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-4 d-flex justify-content-center reveal">
+          <div class="about-img-wrap">
+            <div class="card-deck-wrap" id="photo-card" onclick="cyclePhoto()">
+              <div class="deck-shadow deck-shadow-2"></div>
+              <div class="deck-shadow deck-shadow-1"></div>
 
-    <section id="skills">
-        <div class="container">
-            <div class="text-center mb-4 reveal">
-                <div class="section-label">// 02 — skills</div>
-                <h2 class="section-title">What I Work With</h2>
-                <div class="divider mx-auto"></div>
+              <div class="flip-card" id="flip-card">
+                <div class="flip-card-inner" id="flip-inner">
+                  <div class="flip-card-front">
+                    <img id="photo-front" src="static/img.jpg" alt="Patrio Gabriel Patdu" />
+                  </div>
+                  <div class="flip-card-back">
+                    <img id="photo-back" src="static/img2.jpg" alt="Patrio Gabriel Patdu" />
+                  </div>
+                </div>
+              </div>
+
+              <span class="deck-badge deck-badge-flip"><i class="bi bi-arrow-repeat me-1"></i>click to flip</span>
+              <span class="deck-badge deck-badge-count" id="photo-counter">1 / 3</span>
             </div>
-
-
-            <div class="skill-filter-bar reveal">
-                <button class="skill-filter-btn active" data-filter="all">All</button>
-                <button class="skill-filter-btn" data-filter="web">Web</button>
-                <button class="skill-filter-btn" data-filter="lang">Languages</button>
-                <button class="skill-filter-btn" data-filter="tool">Tools</button>
-                <button class="skill-filter-btn" data-filter="learning">Learning</button>
-            </div>
-
-
-            <div class="skills-grid" id="skills-grid">
-
-
-                <div class="skill-card reveal" data-cat="web">
-                    <span class="skill-card-cat cat-web">Web</span>
-                    <i class="devicon-html5-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">HTML5</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="85" />
-                        </svg>
-                        <span class="skill-ring-pct">85%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="web">
-                    <span class="skill-card-cat cat-web">Web</span>
-                    <i class="devicon-css3-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">CSS3</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="80" />
-                        </svg>
-                        <span class="skill-ring-pct">80%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="web">
-                    <span class="skill-card-cat cat-web">Web</span>
-                    <i class="devicon-bootstrap-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">Bootstrap 5</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="78" />
-                        </svg>
-                        <span class="skill-ring-pct">78%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="web">
-                    <span class="skill-card-cat cat-web">Web</span>
-                    <i class="devicon-javascript-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">JavaScript</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="65" />
-                        </svg>
-                        <span class="skill-ring-pct">65%</span>
-                    </div>
-                </div>
-
-
-                <div class="skill-card reveal" data-cat="lang">
-                    <span class="skill-card-cat cat-lang">Lang</span>
-                    <i class="devicon-php-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">PHP</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="60" />
-                        </svg>
-                        <span class="skill-ring-pct">60%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="lang">
-                    <span class="skill-card-cat cat-lang">Lang</span>
-                    <i class="devicon-mysql-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">MySQL</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="55" />
-                        </svg>
-                        <span class="skill-ring-pct">55%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="lang">
-                    <span class="skill-card-cat cat-lang">Lang</span>
-                    <i class="devicon-cplusplus-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">C++</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="50" />
-                        </svg>
-                        <span class="skill-ring-pct">50%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="lang">
-                    <span class="skill-card-cat cat-lang">Lang</span>
-                    <i class="devicon-python-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">Python</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="48" />
-                        </svg>
-                        <span class="skill-ring-pct">48%</span>
-                    </div>
-                </div>
-
-
-                <div class="skill-card reveal" data-cat="tool">
-                    <span class="skill-card-cat cat-tool">Tool</span>
-                    <i class="devicon-vscode-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">VS Code</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="90" />
-                        </svg>
-                        <span class="skill-ring-pct">90%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="tool">
-                    <span class="skill-card-cat cat-tool">Tool</span>
-                    <i class="devicon-git-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">Git / GitHub</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="65" />
-                        </svg>
-                        <span class="skill-ring-pct">65%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="tool">
-                    <span class="skill-card-cat cat-tool">Tool</span>
-                    <i class="devicon-apache-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">XAMPP</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="72" />
-                        </svg>
-                        <span class="skill-ring-pct">72%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="tool">
-                    <span class="skill-card-cat cat-tool">Tool</span>
-                    <i class="devicon-figma-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">Figma</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="55" />
-                        </svg>
-                        <span class="skill-ring-pct">55%</span>
-                    </div>
-                </div>
-
-
-                <div class="skill-card reveal" data-cat="learning">
-                    <span class="skill-card-cat cat-learning">Learning</span>
-                    <i class="devicon-react-original colored skill-card-icon"></i>
-                    <div class="skill-card-name">React</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="25" style="stroke:#fbbf24" />
-                        </svg>
-                        <span class="skill-ring-pct">25%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="learning">
-                    <span class="skill-card-cat cat-learning">Learning</span>
-                    <i class="devicon-nodejs-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">Node.js</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="20" style="stroke:#fbbf24" />
-                        </svg>
-                        <span class="skill-ring-pct">20%</span>
-                    </div>
-                </div>
-
-                <div class="skill-card reveal" data-cat="learning">
-                    <span class="skill-card-cat cat-learning">Learning</span>
-                    <i class="devicon-typescript-plain colored skill-card-icon"></i>
-                    <div class="skill-card-name">TypeScript</div>
-                    <div class="skill-ring-wrap">
-                        <svg class="skill-ring" viewBox="0 0 36 36">
-                            <circle class="track" cx="18" cy="18" r="14" />
-                            <circle class="fill" cx="18" cy="18" r="14" data-pct="15" style="stroke:#fbbf24" />
-                        </svg>
-                        <span class="skill-ring-pct">15%</span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-
-<section id="projects">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <div class="section-label">// 03 — projects</div>
-            <h2 class="section-title">Things I've Built</h2>
-            <div class="divider mx-auto"></div>
+          </div>
         </div>
 
-
-        <div class="project-view-toggle reveal">
-            <button class="view-btn active" id="btn-grid" onclick="setProjectView('grid')">
-                <i class="bi bi-arrow-left-right"></i> Marquee
-            </button>
-            <button class="view-btn" id="btn-stack" onclick="setProjectView('stack')">
-                <i class="bi bi-layers"></i> Stack
-            </button>
-        </div>
-
-
-        <div id="projects-grid-view">
-            <div class="marquee-wrapper">
-                <div class="marquee-track" id="marquee-track">
-
-                </div>
+        <div class="col-lg-8 reveal">
+          <blockquote class="pull-quote">“Always learning, always building.”</blockquote>
+          <div class="about-terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">about_me.sh</span>
             </div>
+            <div class="terminal-body" id="about-terminal-body"></div>
+          </div>
         </div>
-
-
-        <div id="projects-grid-view-legacy" style="display:none;">
-            <div class="row g-4">
-                <div class="row g-4">
-
-                    <div class="col-md-6 col-lg-4 reveal">
-                        <div class="project-card">
-                            <div class="project-preview">
-                                <img src="static/paglaot.jpg" alt="Pagloat preview" class="project-img" />
-                                <div class="project-img-overlay"></div>
-                                <span class="featured-badge">★ FEATURED</span>
-                            </div>
-                            <div class="project-card-body">
-                                <div class="project-num">01 / FEATURED</div>
-                                <div class="project-title">Pagloat</div>
-                                <p class="project-desc">A full cruise booking website built in PHP and MySQL on XAMPP. Features a custom dark design system, session-based auth, and dynamic content management.</p>
-                                <div class="project-tags">
-                                    <span class="project-tag">PHP</span>
-                                    <span class="project-tag">MySQL</span>
-                                    <span class="project-tag">Bootstrap</span>
-                                    <span class="project-tag">XAMPP</span>
-                                </div>
-                                <a href="#" class="project-link">
-                                    <i class="bi bi-arrow-right"></i> View Project
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="col-md-6 col-lg-4 reveal">
-                        <div class="project-card">
-                            <div class="project-preview">
-                                <img src="static/petals.jpg" alt="Petals preview" class="project-img" />
-                                <div class="project-img-overlay"></div>
-                            </div>
-                            <div class="project-card-body">
-                                <div class="project-num">02</div>
-                                <div class="project-title">Petals</div>
-                                <p class="project-desc">A niche perfume e-commerce store selling designer and artisan scents. Built with a focus on elegant UI and smooth shopping experience.</p>
-                                <div class="project-tags">
-                                    <span class="project-tag">HTML</span>
-                                    <span class="project-tag">CSS</span>
-                                    <span class="project-tag">JavaScript</span>
-                                    <span class="project-tag">PHP</span>
-                                </div>
-                                <a href="#" class="project-link">
-                                    <i class="bi bi-arrow-right"></i> View Project
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="col-md-6 col-lg-4 reveal">
-                        <div class="project-card">
-                            <div class="project-preview">
-                                <img src="static/warpics.jpg" alt="War on Drugs preview" class="project-img" />
-                                <div class="project-img-overlay"></div>
-                            </div>
-                            <div class="project-card-body">
-                                <div class="project-num">03</div>
-                                <div class="project-title">War on Drugs</div>
-                                <p class="project-desc">A 2D shooter game built in Python as a political commentary piece. Explores serious social themes through the lens of interactive media.</p>
-                                <div class="project-tags">
-                                    <span class="project-tag">Python</span>
-                                    <span class="project-tag">pygame</span>
-                                </div>
-                                <a href="#" class="project-link">
-                                    <i class="bi bi-arrow-right"></i> View Project
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="col-md-6 col-lg-4 reveal">
-                        <div class="project-card">
-                            <div class="project-preview">
-                                <img src="static/survive.png" alt="survAIval preview" class="project-img" />
-                                <div class="project-img-overlay"></div>
-                                <span class="featured-badge">&#9733; FEATURED</span>
-                            </div>
-                            <div class="project-card-body">
-                                <div class="project-num">04 / FEATURED</div>
-                                <div class="project-title">survAIval</div>
-                                <p class="project-desc">An all-around barangay website where you can find announcements, report incidents, and use a general tool for your barangay community.</p>
-                                <div class="project-tags">
-                                    <span class="project-tag">Web App</span>
-                                    <span class="project-tag">Community</span>
-                                    <span class="project-tag">Announcements</span>
-                                    <span class="project-tag">Incident Reports</span>
-                                </div>
-                                <a href="#" class="project-link">
-                                    <i class="bi bi-arrow-right"></i> View Project
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-        <div id="projects-stack-view" style="display:none;">
-            <div class="stack-carousel" style="position:relative;">
-
-
-                <div class="stack-peek stack-peek-prev">
-                    <div class="stack-peek-card">
-                        <div class="stack-card-img"><img src="" alt="" id="peek-prev-img" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num" id="peek-prev-num"></div>
-                            <div class="project-title" id="peek-prev-title"></div>
-                            <div class="project-tags" id="peek-prev-tags"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="stack-stage" id="stack-stage">
-
-
-                    <div class="stack-card" data-index="0" onclick="openStackDetail(0)">
-                        <div class="stack-card-img"><img src="static/paglaot.jpg" alt="Pagloat" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">01 / FEATURED</div>
-                            <div class="project-title">Pagloat</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">A full cruise booking website built in PHP and MySQL on XAMPP. Features a custom dark design system and session-based auth.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">PHP</span>
-                                <span class="project-tag">MySQL</span>
-                                <span class="project-tag">Bootstrap</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="stack-card" data-index="1" onclick="openStackDetail(1)">
-                        <div class="stack-card-img"><img src="static/petals.jpg" alt="Petals" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">02</div>
-                            <div class="project-title">Petals</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">A niche perfume e-commerce store selling designer and artisan scents. Built with elegant UI and smooth shopping experience.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">HTML</span>
-                                <span class="project-tag">CSS</span>
-                                <span class="project-tag">JavaScript</span>
-                                <span class="project-tag">PHP</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="stack-card" data-index="2" onclick="openStackDetail(2)">
-                        <div class="stack-card-img"><img src="static/warpics.jpg" alt="War on Drugs" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">03</div>
-                            <div class="project-title">War on Drugs</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">A 2D shooter game built in Python as political commentary. Explores serious social themes through interactive media.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">Python</span>
-                                <span class="project-tag">pygame</span>
-                            </div>
-                        </div>
-                    </div>
-
-
-                    <div class="stack-card" data-index="3" onclick="openStackDetail(3)">
-                        <div class="stack-card-img"><img src="static/survive.png" alt="survAIval" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">04 / FEATURED</div>
-                            <div class="project-title">survAIval</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">An all-around barangay website for announcements, incident reporting, and general community tools.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">Web App</span>
-                                <span class="project-tag">Community</span>
-                                <span class="project-tag">Announcements</span>
-                            </div>
-                        </div>
-                    </div>
-
-                                        <div class="stack-card" data-index="4" onclick="openStackDetail(4)">
-                        <div class="stack-card-img"><img src="static/act01.jpg" alt="Act 01 Bento" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">05</div>
-                            <div class="project-title">Act 01 — Bento</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">YOUR SHORT DESCRIPTION.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">HTML</span>
-                                <span class="project-tag">CSS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stack-card" data-index="5" onclick="openStackDetail(5)">
-                        <div class="stack-card-img"><img src="static/act02.jpg" alt="Act 02" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">06</div>
-                            <div class="project-title">Act 02</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">YOUR SHORT DESCRIPTION.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">HTML</span>
-                                <span class="project-tag">CSS</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="stack-card" data-index="6" onclick="openStackDetail(6)">
-                        <div class="stack-card-img"><img src="static/midterms.jpg" alt="Midterms" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num">07</div>
-                            <div class="project-title">Midterms</div>
-                            <p style="font-size:0.82rem;color:var(--text-secondary);margin:8px 0 10px;line-height:1.5;">YOUR SHORT DESCRIPTION.</p>
-                            <div class="project-tags">
-                                <span class="project-tag">HTML</span>
-                                <span class="project-tag">CSS</span>
-                                <span class="project-tag">JavaScript</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-
-                <div class="stack-peek stack-peek-next">
-                    <div class="stack-peek-card">
-                        <div class="stack-card-img"><img src="" alt="" id="peek-next-img" /></div>
-                        <div class="stack-card-info">
-                            <div class="project-num" id="peek-next-num"></div>
-                            <div class="project-title" id="peek-next-title"></div>
-                            <div class="project-tags" id="peek-next-tags"></div>
-                        </div>
-                    </div>
-                </div>
-
-                <button class="stack-nav stack-prev" onclick="stackNav(-1)"><i class="bi bi-chevron-left"></i></button>
-                <button class="stack-nav stack-next" onclick="stackNav(1)"><i class="bi bi-chevron-right"></i></button>
-            </div>
-
-
-            <div class="stack-modal-overlay" id="stack-modal-overlay" onclick="closeStackDetail()">
-                <div class="stack-modal" onclick="event.stopPropagation()">
-                    <button class="stack-detail-close" onclick="closeStackDetail()">
-                        <i class="bi bi-x-lg"></i>
-                    </button>
-                    <div class="row g-0">
-                        <div class="col-md-6">
-                            <img id="detail-img" src="" alt="" class="stack-modal-img" />
-                        </div>
-                        <div class="col-md-6 stack-modal-body">
-                            <div class="project-num" id="detail-num"></div>
-                            <div class="project-title" id="detail-title"></div>
-                            <p class="project-desc" id="detail-desc"></p>
-                            <div class="project-tags" id="detail-tags"></div>
-                            <a href="#" class="project-link mt-3 d-inline-block" id="detail-link">
-                                <i class="bi bi-arrow-right"></i> View Project
-                            </a>
-                            <div class="stack-qr" id="detail-qr-wrap" style="display:none;">
-                                <img id="detail-qr" src="" alt="QR code for this project" width="96" height="96" />
-                                <span class="stack-qr-label">Scan to open on your phone</span>
-                            </div>
-
-                        </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
+      </div>
     </div>
-</section>
+  </section>
 
+  <!-- ══ SKILLS ═════════════════════════════════════════════ -->
+  <section id="skills">
+    <div class="container-wide">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-label">02 — skills</div>
+          <h2 class="section-title">What I <em>Work</em> With</h2>
+        </div>
+        <div class="skill-filter-bar">
+          <button class="skill-filter-btn active" data-filter="all">All</button>
+          <button class="skill-filter-btn" data-filter="web">Web</button>
+          <button class="skill-filter-btn" data-filter="lang">Languages</button>
+          <button class="skill-filter-btn" data-filter="tool">Tools</button>
+          <button class="skill-filter-btn" data-filter="learning">Learning</button>
+        </div>
+      </div>
 
-<section id="testimonials">
-    <div class="container">
-        <div class="text-center mb-5 reveal">
-            <div class="section-label">// 04 — testimonials</div>
-            <h2 class="section-title">What People Say</h2>
-            <div class="divider mx-auto"></div>
+      <div class="skills-grid" id="skills-grid">
+
+        <div class="skill-card reveal" data-cat="web">
+          <span class="skill-card-cat cat-web">Web</span>
+          <i class="devicon-html5-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">HTML5</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="85" />
+            </svg>
+            <span class="skill-ring-pct">85%</span>
+          </div>
         </div>
 
-        <div class="row g-4">
-            <div class="col-md-4 reveal">
-                <div class="testi-terminal" data-testi="0">
-                    <div class="testi-bar">
-                        <div class="testi-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="testi-title">peer_review_01.log</span>
-                    </div>
-                    <div class="testi-body" id="testi-body-0"></div>
-                </div>
-            </div>
-            <div class="col-md-4 reveal">
-                <div class="testi-terminal" data-testi="1">
-                    <div class="testi-bar">
-                        <div class="testi-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="testi-title">peer_review_02.log</span>
-                    </div>
-                    <div class="testi-body" id="testi-body-1"></div>
-                </div>
-            </div>
-            <div class="col-md-4 reveal">
-                <div class="testi-terminal" data-testi="2">
-                    <div class="testi-bar">
-                        <div class="testi-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="testi-title">peer_review_03.log</span>
-                    </div>
-                    <div class="testi-body" id="testi-body-2"></div>
-                </div>
-            </div>
+        <div class="skill-card reveal" data-cat="web">
+          <span class="skill-card-cat cat-web">Web</span>
+          <i class="devicon-css3-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">CSS3</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="80" />
+            </svg>
+            <span class="skill-ring-pct">80%</span>
+          </div>
         </div>
 
-        
+        <div class="skill-card reveal" data-cat="web">
+          <span class="skill-card-cat cat-web">Web</span>
+          <i class="devicon-bootstrap-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">Bootstrap 5</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="78" />
+            </svg>
+            <span class="skill-ring-pct">78%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="web">
+          <span class="skill-card-cat cat-web">Web</span>
+          <i class="devicon-javascript-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">JavaScript</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="65" />
+            </svg>
+            <span class="skill-ring-pct">65%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="lang">
+          <span class="skill-card-cat cat-lang">Lang</span>
+          <i class="devicon-php-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">PHP</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="60" />
+            </svg>
+            <span class="skill-ring-pct">60%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="lang">
+          <span class="skill-card-cat cat-lang">Lang</span>
+          <i class="devicon-mysql-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">MySQL</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="55" />
+            </svg>
+            <span class="skill-ring-pct">55%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="lang">
+          <span class="skill-card-cat cat-lang">Lang</span>
+          <i class="devicon-cplusplus-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">C++</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="50" />
+            </svg>
+            <span class="skill-ring-pct">50%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="lang">
+          <span class="skill-card-cat cat-lang">Lang</span>
+          <i class="devicon-python-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">Python</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="48" />
+            </svg>
+            <span class="skill-ring-pct">48%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="tool">
+          <span class="skill-card-cat cat-tool">Tool</span>
+          <i class="devicon-vscode-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">VS Code</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="90" />
+            </svg>
+            <span class="skill-ring-pct">90%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="tool">
+          <span class="skill-card-cat cat-tool">Tool</span>
+          <i class="devicon-git-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">Git / GitHub</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="65" />
+            </svg>
+            <span class="skill-ring-pct">65%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="tool">
+          <span class="skill-card-cat cat-tool">Tool</span>
+          <i class="devicon-apache-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">XAMPP</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="72" />
+            </svg>
+            <span class="skill-ring-pct">72%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="tool">
+          <span class="skill-card-cat cat-tool">Tool</span>
+          <i class="devicon-figma-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">Figma</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="55" />
+            </svg>
+            <span class="skill-ring-pct">55%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="learning">
+          <span class="skill-card-cat cat-learning">Learning</span>
+          <i class="devicon-react-original colored skill-card-icon"></i>
+          <div class="skill-card-name">React</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="25" />
+            </svg>
+            <span class="skill-ring-pct">25%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="learning">
+          <span class="skill-card-cat cat-learning">Learning</span>
+          <i class="devicon-nodejs-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">Node.js</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="20" />
+            </svg>
+            <span class="skill-ring-pct">20%</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal" data-cat="learning">
+          <span class="skill-card-cat cat-learning">Learning</span>
+          <i class="devicon-typescript-plain colored skill-card-icon"></i>
+          <div class="skill-card-name">TypeScript</div>
+          <div class="skill-ring-wrap">
+            <svg class="skill-ring" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="14" />
+              <circle class="fill" cx="18" cy="18" r="14" data-pct="15" />
+            </svg>
+            <span class="skill-ring-pct">15%</span>
+          </div>
+        </div>
+
+      </div>
     </div>
-</section>
+  </section>
 
-
-<section id="contact">
-    <div class="container">
-        <div class="row g-5 align-items-center">
-            <div class="col-lg-5 reveal">
-                <div class="section-label">// 05 — contact</div>
-                <h2 class="section-title">Let's Build Something</h2>
-                <div class="divider"></div>
-                <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 28px;">
-                                    Open to internships, collaborations, freelance work, or just a good conversation about code.
-                                </p>
-
-                                <div class="contact-info-item em-link">
-                    <a href="mailto:patriogabrielpatdu@gmail.com" class="contact-link">
-                        <i class="bi bi-envelope contact-icon"></i>
-                        <div>
-                            <div class="contact-info-label">Email</div>
-                            <div class="contact-info-value">patriogabrielpatdu@gmail.com</div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="contact-info-item gh-link">
-                    <a href="https://github.com/Patdu-G" target="_blank" rel="noopener" class="contact-link">
-                        <i class="bi bi-github contact-icon"></i>
-                        <div>
-                            <div class="contact-info-label">GitHub</div>
-                            <div class="contact-info-value">github.com/Patdu-G</div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="contact-info-item fb-link">
-                    <a href="https://www.facebook.com/patrio.patdu.5" target="_blank" rel="noopener" class="contact-link">
-                        <i class="bi bi-facebook contact-icon"></i>
-                        <div>
-                            <div class="contact-info-label">Facebook</div>
-                            <div class="contact-info-value">Patrio Gabriel Patdu</div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="contact-info-item ig-link">
-                    <a href="https://www.instagram.com/gbrlpat" target="_blank" rel="noopener" class="contact-link">
-                        <i class="bi bi-instagram contact-icon"></i>
-                        <div>
-                            <div class="contact-info-label">Instagram</div>
-                            <div class="contact-info-value">@gbrlpat</div>
-                        </div>
-                    </a>
-                </div>
-
-                <div class="contact-info-item li-link">
-                    <a href="https://www.linkedin.com/in/patrio-gabriel-patdu-5a26b0330/" target="_blank" rel="noopener" class="contact-link">
-                        <i class="bi bi-linkedin contact-icon"></i>
-                        <div>
-                            <div class="contact-info-label">LinkedIn</div>
-                            <div class="contact-info-value">linkedin.com/in/patrio-gabriel-patdu</div>
-                        </div>
-                    </a>
-                </div>
-
-                <a href="static/cv.pdf" class="btn-primary-cyan mt-3" id="download-resume" download>
-                                      <i class="bi bi-download me-2"></i>Download Resume
-                                  </a>
-            </div>
-
-            <div class="col-lg-7 reveal">
-                <div class="contact-form-wrap">
-                    <div class="terminal-bar">
-                        <div class="terminal-dots">
-                            <span class="dot red"></span>
-                            <span class="dot yellow"></span>
-                            <span class="dot green"></span>
-                        </div>
-                        <span class="terminal-title">contact.sh</span>
-                    </div>
-                    <div class="contact-form-body">
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label class="form-label-mono">Your Name</label>
-                                <input type="text" class="form-control-dark" placeholder="Juan dela Cruz" />
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label-mono">Email Address</label>
-                                <input type="email" class="form-control-dark" placeholder="juan@email.com" />
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-mono">Subject</label>
-                                <input type="text" class="form-control-dark" placeholder="Internship Inquiry" />
-                            </div>
-                            <div class="col-12">
-                                <label class="form-label-mono">Message</label>
-                                <textarea class="form-control-dark" rows="5"
-                                    placeholder="Hey Gab, I wanted to reach out about..."></textarea>
-                            </div>
-                            <div class="col-12 mt-2">
-                                <button class="btn-primary-cyan w-100" onclick="handleFormSubmit(this)">
-                                    Send Message <i class="bi bi-arrow-right ms-1"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+  <!-- ══ PROJECTS ═══════════════════════════════════════════ -->
+  <section id="projects">
+    <div class="container-wide">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-label">03 — projects</div>
+          <h2 class="section-title">Things I've <em>Built</em></h2>
         </div>
+        <div class="project-view-toggle">
+          <button class="view-btn active" id="btn-index" onclick="setProjectView('index')">
+            <i class="bi bi-list-ol"></i> Index
+          </button>
+          <button class="view-btn" id="btn-grid" onclick="setProjectView('grid')">
+            <i class="bi bi-arrow-left-right"></i> Marquee
+          </button>
+          <button class="view-btn" id="btn-stack" onclick="setProjectView('stack')">
+            <i class="bi bi-layers"></i> Stack
+          </button>
+        </div>
+      </div>
+
+      <!-- Index view (editorial table of contents) -->
+      <div id="projects-index-view">
+        <ol class="project-index" id="project-index"></ol>
+        <div class="index-preview" id="index-preview" aria-hidden="true"><img src="" alt="" /></div>
+      </div>
     </div>
-</section>
 
-    <footer>
-        <div class="container d-flex flex-wrap justify-content-between align-items-center">
-            <span class="footer-copy">© 2025 Patrio Gabriel Patdu — Built with HTML, CSS, JS & Bootstrap</span>
+    <!-- Marquee view (full-bleed) -->
+    <div id="projects-grid-view" style="display:none;">
+      <div class="marquee-wrapper">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+    </div>
 
-
-
-
-                        <div class="footer-links">
-                <a href="https://github.com/Patdu-G" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
-                <a href="https://www.linkedin.com/in/patrio-gabriel-patdu-5a26b0330/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                <a href="https://www.facebook.com/patrio.patdu.5" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                <a href="https://www.instagram.com/gbrlpat" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                <a href="#hero">Back to top &uarr;</a>
+    <!-- Stack view -->
+    <div class="container-wide">
+      <div id="projects-stack-view" style="display:none;">
+        <div class="stack-carousel">
+          <div class="stack-peek stack-peek-prev">
+            <div class="stack-peek-card">
+              <div class="stack-card-img"><img src="" alt="" id="peek-prev-img" /></div>
+              <div class="stack-card-info">
+                <div class="project-num" id="peek-prev-num"></div>
+                <div class="project-title" id="peek-prev-title"></div>
+                <div class="project-tags" id="peek-prev-tags"></div>
+              </div>
             </div>
+          </div>
+
+          <div class="stack-stage" id="stack-stage">
+
+          <div class="stack-card" data-index="0" onclick="openStackDetail(0)">
+            <div class="stack-card-img"><img src="static/paglaot.jpg" alt="Pagloat" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">01 / FEATURED</div>
+              <div class="project-title">Pagloat</div>
+              <p class="stack-desc">A full cruise booking website built in PHP and MySQL on XAMPP. Features a custom dark design system and session-based auth.</p>
+              <div class="project-tags">
+                <span class="project-tag">PHP</span>
+                <span class="project-tag">MySQL</span>
+                <span class="project-tag">Bootstrap</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="1" onclick="openStackDetail(1)">
+            <div class="stack-card-img"><img src="static/petals.jpg" alt="Petals" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">02</div>
+              <div class="project-title">Petals</div>
+              <p class="stack-desc">A niche perfume e-commerce store selling designer and artisan scents. Built with elegant UI and smooth shopping experience.</p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">PHP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="2" onclick="openStackDetail(2)">
+            <div class="stack-card-img"><img src="static/warpics.jpg" alt="War on Drugs" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">03</div>
+              <div class="project-title">War on Drugs</div>
+              <p class="stack-desc">A 2D shooter game built in Python as political commentary. Explores serious social themes through interactive media.</p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">pygame</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="3" onclick="openStackDetail(3)">
+            <div class="stack-card-img"><img src="static/survive.png" alt="survAIval" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">04 / FEATURED</div>
+              <div class="project-title">survAIval</div>
+              <p class="stack-desc">An all-around barangay website for announcements, incident reporting, and general community tools.</p>
+              <div class="project-tags">
+                <span class="project-tag">Web App</span>
+                <span class="project-tag">Community</span>
+                <span class="project-tag">Announcements</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="4" onclick="openStackDetail(4)">
+            <div class="stack-card-img"><img src="static/act01.jpg" alt="Act 01 Bento" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">05</div>
+              <div class="project-title">Act 01 — Bento</div>
+              <p class="stack-desc">YOUR SHORT DESCRIPTION.</p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="5" onclick="openStackDetail(5)">
+            <div class="stack-card-img"><img src="static/act02.jpg" alt="Act 02" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">06</div>
+              <div class="project-title">Act 02</div>
+              <p class="stack-desc">YOUR SHORT DESCRIPTION.</p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-card" data-index="6" onclick="openStackDetail(6)">
+            <div class="stack-card-img"><img src="static/midterms.jpg" alt="Midterms" /></div>
+            <div class="stack-card-info">
+              <div class="project-num">07</div>
+              <div class="project-title">Midterms</div>
+              <p class="stack-desc">YOUR SHORT DESCRIPTION.</p>
+              <div class="project-tags">
+                <span class="project-tag">HTML</span>
+                <span class="project-tag">CSS</span>
+                <span class="project-tag">JavaScript</span>
+              </div>
+            </div>
+          </div>
+
+          </div>
+
+          <div class="stack-peek stack-peek-next">
+            <div class="stack-peek-card">
+              <div class="stack-card-img"><img src="" alt="" id="peek-next-img" /></div>
+              <div class="stack-card-info">
+                <div class="project-num" id="peek-next-num"></div>
+                <div class="project-title" id="peek-next-title"></div>
+                <div class="project-tags" id="peek-next-tags"></div>
+              </div>
+            </div>
+          </div>
+
+          <button class="stack-nav stack-prev" onclick="stackNav(-1)" aria-label="Previous project"><i class="bi bi-chevron-left"></i></button>
+          <button class="stack-nav stack-next" onclick="stackNav(1)" aria-label="Next project"><i class="bi bi-chevron-right"></i></button>
         </div>
-    </footer>
+      </div>
+    </div>
 
+    <!-- Project detail modal + QR (shared by all three views) -->
+    <div class="stack-modal-overlay" id="stack-modal-overlay" onclick="closeStackDetail()">
+      <div class="stack-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+        <button class="stack-detail-close" onclick="closeStackDetail()" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+        <div class="row g-0">
+          <div class="col-md-6">
+            <img id="detail-img" src="" alt="" class="stack-modal-img" />
+          </div>
+          <div class="col-md-6 stack-modal-body">
+            <div class="project-num" id="detail-num"></div>
+            <div class="project-title" id="detail-title"></div>
+            <p class="project-desc" id="detail-desc"></p>
+            <div class="project-tags" id="detail-tags"></div>
+            <a href="#" class="project-link mt-3 d-inline-block" id="detail-link">
+              <i class="bi bi-arrow-right"></i> View Project
+            </a>
+            <div class="stack-qr" id="detail-qr-wrap" style="display:none;">
+              <img id="detail-qr" src="" alt="QR code for this project" width="96" height="96" />
+              <span class="stack-qr-label">Scan to open on your phone</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ══ TESTIMONIALS ═══════════════════════════════════════ -->
+  <section id="testimonials">
+    <div class="container-wide">
+      <div class="section-head reveal">
+        <div>
+          <div class="section-label">04 — testimonials</div>
+          <h2 class="section-title">What People <em>Say</em></h2>
+        </div>
+        <span class="section-meta">Letters to the editor</span>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="row g-4">
+        <div class="col-md-4 reveal">
+          <div class="testi-terminal" data-testi="0">
+            <div class="testi-bar">
+              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <span class="testi-title">peer_review_01.log</span>
+            </div>
+            <div class="testi-body" id="testi-body-0"></div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="testi-terminal" data-testi="1">
+            <div class="testi-bar">
+              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <span class="testi-title">peer_review_02.log</span>
+            </div>
+            <div class="testi-body" id="testi-body-1"></div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal">
+          <div class="testi-terminal" data-testi="2">
+            <div class="testi-bar">
+              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
+              <span class="testi-title">peer_review_03.log</span>
+            </div>
+            <div class="testi-body" id="testi-body-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACT ════════════════════════════════════════════ -->
+  <section id="contact">
+    <div class="container-wide">
+      <div class="section-label reveal">05 — contact</div>
+      <h2 class="contact-title reveal">Let's Build<br><em>Something.</em></h2>
+
+      <div class="row g-5 mt-2">
+        <div class="col-lg-5 reveal">
+          <p class="contact-intro">
+            Open to internships, collaborations, freelance work, or just a good conversation about code.
+          </p>
+
+          <div class="contact-info-item em-link">
+            <a href="mailto:patriogabrielpatdu@gmail.com" class="contact-link">
+              <i class="bi bi-envelope contact-icon"></i>
+              <div>
+                <div class="contact-info-label">Email</div>
+                <div class="contact-info-value">patriogabrielpatdu@gmail.com</div>
+              </div>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+          <div class="contact-info-item gh-link">
+            <a href="https://github.com/Patdu-G" target="_blank" rel="noopener" class="contact-link">
+              <i class="bi bi-github contact-icon"></i>
+              <div>
+                <div class="contact-info-label">GitHub</div>
+                <div class="contact-info-value">github.com/Patdu-G</div>
+              </div>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+          <div class="contact-info-item fb-link">
+            <a href="https://www.facebook.com/patrio.patdu.5" target="_blank" rel="noopener" class="contact-link">
+              <i class="bi bi-facebook contact-icon"></i>
+              <div>
+                <div class="contact-info-label">Facebook</div>
+                <div class="contact-info-value">Patrio Gabriel Patdu</div>
+              </div>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+          <div class="contact-info-item ig-link">
+            <a href="https://www.instagram.com/gbrlpat" target="_blank" rel="noopener" class="contact-link">
+              <i class="bi bi-instagram contact-icon"></i>
+              <div>
+                <div class="contact-info-label">Instagram</div>
+                <div class="contact-info-value">@gbrlpat</div>
+              </div>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+          <div class="contact-info-item li-link">
+            <a href="https://www.linkedin.com/in/patrio-gabriel-patdu-5a26b0330/" target="_blank" rel="noopener" class="contact-link">
+              <i class="bi bi-linkedin contact-icon"></i>
+              <div>
+                <div class="contact-info-label">LinkedIn</div>
+                <div class="contact-info-value">linkedin.com/in/patrio-gabriel-patdu</div>
+              </div>
+              <i class="bi bi-arrow-up-right contact-arrow"></i>
+            </a>
+          </div>
+
+          <a href="static/cv.pdf" class="btn-pill btn-pill-leaf mt-4" id="download-resume" download>
+            <i class="bi bi-download"></i> Download Resume
+          </a>
+        </div>
+
+        <div class="col-lg-7 reveal">
+          <div class="contact-form-wrap">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+              </div>
+              <span class="terminal-title">contact.sh</span>
+            </div>
+            <div class="contact-form-body">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <label class="form-label-mono" for="cf-name">Your Name</label>
+                  <input id="cf-name" type="text" class="form-control-dark" placeholder="Juan dela Cruz" />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label-mono" for="cf-email">Email Address</label>
+                  <input id="cf-email" type="email" class="form-control-dark" placeholder="juan@email.com" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label-mono" for="cf-subject">Subject</label>
+                  <input id="cf-subject" type="text" class="form-control-dark" placeholder="Internship Inquiry" />
+                </div>
+                <div class="col-12">
+                  <label class="form-label-mono" for="cf-message">Message</label>
+                  <textarea id="cf-message" class="form-control-dark" rows="5"
+                    placeholder="Hey Gab, I wanted to reach out about..."></textarea>
+                </div>
+                <div class="col-12 mt-2">
+                  <button class="btn-pill btn-pill-leaf w-100 justify-content-center" onclick="handleFormSubmit(this)">
+                    Send Message <i class="bi bi-arrow-right ms-1"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ═════════════════════════════════════════════ -->
+  <footer>
+    <div class="container-wide d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span class="footer-copy">© 2025 Patrio Gabriel Patdu — Built with HTML, CSS, JS & Bootstrap</span>
+      <div class="footer-links">
+        <a href="https://github.com/Patdu-G" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/patrio-gabriel-patdu-5a26b0330/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://www.facebook.com/patrio.patdu.5" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="https://www.instagram.com/gbrlpat" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#hero">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 
 </html>
