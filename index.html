@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=4" />
 </head>
 
 <body>
@@ -198,16 +198,26 @@
 
         <div class="col-lg-8 reveal">
           <blockquote class="pull-quote">“Always learning, always building.”</blockquote>
-          <div class="about-terminal">
-            <div class="terminal-bar">
-              <div class="terminal-dots">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <span class="terminal-title">about_me.sh</span>
+          <div class="row g-4 align-items-start">
+            <div class="col-xl-7">
+              <div class="about-byline">Patrio Gabriel Patdu · (Gab)</div>
+              <p class="about-bio drop-cap">Student Developer with a passion for securing systems and building web applications. Cybersecurity, Backend Development, Web Technologies, and Network Architecture. Understanding how to Build and how to Break.</p>
+              <p class="about-sign">Student Developer.</p>
             </div>
-            <div class="terminal-body" id="about-terminal-body"></div>
+            <div class="col-xl-5">
+              <aside class="glance" aria-label="At a glance">
+                <div class="glance-head">
+                  <h3>At a glance</h3>
+                  <span>Fact sheet</span>
+                </div>
+                <dl class="glance-list">
+                  <div class="glance-row"><dt>Location</dt><dd>Tanauan City, Batangas, Philippines</dd></div>
+                  <div class="glance-row"><dt>Status</dt><dd class="glance-status">New Projects: Loading</dd></div>
+                  <div class="glance-row"><dt>Focus</dt><dd>AI/ML Enthusiast</dd></div>
+                  <div class="glance-row"><dt>Stack</dt><dd>HTML · CSS · JS · PHP · Python · C++</dd></div>
+                </dl>
+              </aside>
+            </div>
           </div>
         </div>
       </div>
@@ -638,33 +648,45 @@
         <span class="section-meta">Letters to the editor</span>
       </div>
 
-      <div class="row g-4">
+      <div class="row g-4 letters">
         <div class="col-md-4 reveal">
-          <div class="testi-terminal" data-testi="0">
-            <div class="testi-bar">
-              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-              <span class="testi-title">peer_review_01.log</span>
+          <figure class="letter" style="--tilt:-1.2deg">
+            <div class="letter-top">
+              <span class="letter-mark" aria-hidden="true">“</span>
+              <span class="letter-no">Letter Nº 01</span>
             </div>
-            <div class="testi-body" id="testi-body-0"></div>
-          </div>
+            <blockquote class="letter-quote">He takes feedback seriously and always comes back with something better.</blockquote>
+            <figcaption class="letter-sig">
+              <span class="letter-name">— Prof</span>
+              <span class="letter-role">IT Instructor</span>
+            </figcaption>
+          </figure>
         </div>
         <div class="col-md-4 reveal">
-          <div class="testi-terminal" data-testi="1">
-            <div class="testi-bar">
-              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-              <span class="testi-title">peer_review_02.log</span>
+          <figure class="letter letter-rose" style="--tilt:0.8deg">
+            <div class="letter-top">
+              <span class="letter-mark" aria-hidden="true">“</span>
+              <span class="letter-no">Letter Nº 02</span>
             </div>
-            <div class="testi-body" id="testi-body-1"></div>
-          </div>
+            <blockquote class="letter-quote">Gab made sure the code was clean and the design was on point.</blockquote>
+            <figcaption class="letter-sig">
+              <span class="letter-name">— Groupmate</span>
+              <span class="letter-role">Student Developer</span>
+            </figcaption>
+          </figure>
         </div>
         <div class="col-md-4 reveal">
-          <div class="testi-terminal" data-testi="2">
-            <div class="testi-bar">
-              <div class="testi-dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div>
-              <span class="testi-title">peer_review_03.log</span>
+          <figure class="letter" style="--tilt:-0.4deg">
+            <div class="letter-top">
+              <span class="letter-mark" aria-hidden="true">“</span>
+              <span class="letter-no">Letter Nº 03</span>
             </div>
-            <div class="testi-body" id="testi-body-2"></div>
-          </div>
+            <blockquote class="letter-quote">Fast learner, good communicator, very solid developer.</blockquote>
+            <figcaption class="letter-sig">
+              <span class="letter-name">— Developer</span>
+              <span class="letter-role">Classmate</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </div>
@@ -740,13 +762,9 @@
 
         <div class="col-lg-7 reveal">
           <div class="contact-form-wrap">
-            <div class="terminal-bar">
-              <div class="terminal-dots">
-                <span class="dot red"></span>
-                <span class="dot yellow"></span>
-                <span class="dot green"></span>
-              </div>
-              <span class="terminal-title">contact.sh</span>
+            <div class="letter-head">
+              <span class="letter-greeting">Dear Gab,</span>
+              <span class="letter-label">Letter to the editor</span>
             </div>
             <div class="contact-form-body">
               <div class="row g-4">
@@ -767,8 +785,9 @@
                   <textarea id="cf-message" class="form-control-dark" rows="5"
                     placeholder="Hey Gab, I wanted to reach out about..."></textarea>
                 </div>
-                <div class="col-12 mt-2">
-                  <button class="btn-pill btn-pill-leaf w-100 justify-content-center" onclick="handleFormSubmit(this)">
+                <div class="col-12 mt-2 form-signoff">
+                  <span class="signoff">Yours truly, —</span>
+                  <button class="btn-pill btn-pill-leaf" onclick="handleFormSubmit(this)">
                     Send Message <i class="bi bi-arrow-right ms-1"></i>
                   </button>
                 </div>
@@ -795,7 +814,7 @@
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 
 </html>
