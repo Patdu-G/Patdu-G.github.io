@@ -155,6 +155,8 @@ em { font-style: italic; }
   text-decoration: none;
   letter-spacing: -0.01em;
 }
+.nav-brand { display: inline-flex; align-items: center; gap: 10px; }
+.nav-brand img { width: auto; height: 44px; }
 .nav-brand .blink { color: var(--moss-deep); }
 .nav-issue {
   font-family: var(--font-mono);
