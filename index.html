@@ -4,8 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Patrio Gabriel Patdu — Developer</title>
-  <meta name="description" content="Portfolio of Patrio Gabriel Patdu, a security-minded student developer from the Philippines: Cofftail, hardstuck.gg, Petals, Phish Classifier and more." />
+  <title>Patrio Gabriel Patdu — Web developer with a security focus</title>
+  <meta name="description" content="Portfolio of Patrio Gabriel Patdu, a web developer with a security focus from the Philippines. See Phish Classifier, Cofftail, Petals, hardstuck.gg and more." />
+  <link rel="canonical" href="https://patdu-g.github.io/" />
+
+  <!-- Link preview (LinkedIn, Messenger, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="pgp.dev" />
+  <meta property="og:url" content="https://patdu-g.github.io/" />
+  <meta property="og:title" content="Patrio Gabriel Patdu — Web developer with a security focus" />
+  <meta property="og:description" content="A portfolio in magazine form. Pick the lock, then read about a phishing classifier, a café site, a perfume shop and more." />
+  <meta property="og:image" content="https://patdu-g.github.io/static/og-cover.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Patrio Gabriel Patdu, web developer with a security focus, beside a pink padlock with a flower growing from its open shackle" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="static/logos.svg" />
 
@@ -20,7 +34,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
 
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 
   <!-- Sealed cover: hide the intro before first paint. script.js opens it when the lock is
        picked or skipped; if script.js never runs, the timeout opens it anyway. -->
@@ -112,10 +126,8 @@
           </h1>
 
           <div class="hero-lede">
-            <p class="hero-role" aria-label="Security-minded developer">
-              — <span id="typed-role" aria-hidden="true">Security-minded developer</span><span class="blink" aria-hidden="true">|</span>
-            </p>
-            <p class="hero-desc">Cybersecurity-focused developer with hands-on experience in backend systems, web development and networking. I approach security from the developer's side: understanding how to build, and how to break.</p>
+            <p class="hero-role">— Web developer with a security focus</p>
+            <p class="hero-desc">I make websites and the backends behind them, and I study how they get attacked: understanding how to build, and how to break.</p>
             <div class="hero-actions">
               <a href="#projects" class="btn-pill">View my work <i class="bi bi-arrow-down-right" aria-hidden="true"></i></a>
               <a href="#contact" class="btn-pill btn-pill-ghost">Get in touch</a>
@@ -137,7 +149,7 @@
             <div class="seal-gate">
               <span class="seal-progress" aria-hidden="true"></span>
             </div>
-            <div class="lock-steps" role="group" aria-label="Lock story: how to build, and how to break">
+            <div class="lock-steps" role="group" aria-label="Lock story">
               <button type="button" class="lock-step" data-step="0" aria-pressed="true"><span>01</span> Built</button>
               <button type="button" class="lock-step" data-step="1" aria-pressed="false"><span>02</span> Taken apart</button>
               <button type="button" class="lock-step" data-step="2" aria-pressed="false"><span>03</span> Picked</button>
@@ -145,7 +157,7 @@
             </div>
           </figure>
 
-          <p class="hero-cue" aria-hidden="true"><span class="hero-cue-line"></span>Scroll — how to build, and how to break</p>
+          <p class="hero-cue" aria-hidden="true"><span class="hero-cue-line"></span>Scroll</p>
         </div>
 
         <!-- Exploded-view labels, positioned from the 3D parts by hero-lock.js -->
@@ -235,7 +247,6 @@
           <div class="section-label">Nº 01 — About me</div>
           <h2 class="section-title">Cover <em>Story</em></h2>
         </div>
-        <span class="section-meta">p. 01</span>
       </div>
 
       <div class="about-grid">
@@ -255,7 +266,7 @@
                 </span>
               </span>
               <span class="deck-foot">
-                <span class="deck-hint">click to flip</span>
+                <span class="deck-hint"><span class="hint-mouse">click</span><span class="hint-touch">tap</span> to flip</span>
                 <span class="deck-count" id="photo-counter">1 / 3</span>
               </span>
             </span>
@@ -265,8 +276,9 @@
         <div class="about-bio-col reveal">
           <blockquote class="pull-quote">“Always learning, always building.”</blockquote>
           <div class="about-byline">Patrio Gabriel Patdu · (Gab)</div>
-          <p class="about-bio drop-cap">Student Developer with a passion for securing systems and building web applications. Cybersecurity, Backend Development, Web Technologies, and Network Architecture. Understanding how to Build and how to Break.</p>
-          <p class="about-sign">Student Developer.</p>
+          <p class="about-bio drop-cap">I learned the web by building things for it: a cruise booking site in PHP, a perfume shop I later rebuilt in Flask, a menu for a café in my hometown. Every one of them ended up asking people for something, like a password, an order or a phone number.</p>
+          <p class="about-bio">That is where security comes in for me. Whoever builds the form decides how safe it is. So I started studying the other side too, and Phish Classifier is where that went: a tool that opens a suspicious email and checks whether it is who it says it is.</p>
+          <p class="about-link"><a href="#project/phish-classifier">Read how Phish Classifier works <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
         </div>
 
         <aside class="glance reveal" aria-labelledby="glance-title">
@@ -275,10 +287,11 @@
             <span>Fact sheet</span>
           </div>
           <dl class="glance-list">
+            <div class="glance-row"><dt>Focus</dt><dd class="glance-status">Secure web development</dd></div>
+            <div class="glance-row"><dt>Status</dt><dd>Open to internships</dd></div>
+            <div class="glance-row"><dt>Studying</dt><dd>BS Information Technology, PUP</dd></div>
             <div class="glance-row"><dt>Location</dt><dd>Tanauan City, Batangas, Philippines</dd></div>
-            <div class="glance-row"><dt>Status</dt><dd class="glance-status">New projects: shipping</dd></div>
-            <div class="glance-row"><dt>Focus</dt><dd>AI/ML Enthusiast</dd></div>
-            <div class="glance-row"><dt>Stack</dt><dd>HTML · CSS · JS · PHP · Python · C++</dd></div>
+            <div class="glance-row"><dt>Stack</dt><dd>Python · Flask · PHP · JavaScript · SQL</dd></div>
           </dl>
         </aside>
       </div>
@@ -293,33 +306,39 @@
           <div class="section-label">Nº 02 — Skills</div>
           <h2 class="section-title">Tools of the <em>Trade</em></h2>
         </div>
-        <span class="section-meta">p. 02</span>
       </div>
 
       <div class="skill-filter-bar" role="group" aria-label="Filter skills">
         <button type="button" class="skill-filter-btn active" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="skill-filter-btn" data-filter="web" aria-pressed="false">Web</button>
-        <button type="button" class="skill-filter-btn" data-filter="lang" aria-pressed="false">Languages</button>
+        <button type="button" class="skill-filter-btn" data-filter="sec" aria-pressed="false">Security</button>
+        <button type="button" class="skill-filter-btn" data-filter="back" aria-pressed="false">Back end</button>
+        <button type="button" class="skill-filter-btn" data-filter="web" aria-pressed="false">Front end</button>
         <button type="button" class="skill-filter-btn" data-filter="tool" aria-pressed="false">Tools</button>
         <button type="button" class="skill-filter-btn" data-filter="learning" aria-pressed="false">Learning</button>
       </div>
 
       <ul class="skills-grid" id="skills-grid">
-        <li class="skill-card" data-cat="web" style="--pct:85"><div class="skill-top"><span class="skill-cat">Web</span><span class="skill-pct">85%</span></div><div class="skill-name">HTML5</div><div class="skill-track" role="meter" aria-label="HTML5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="85"><span></span></div></li>
-        <li class="skill-card" data-cat="web" style="--pct:80"><div class="skill-top"><span class="skill-cat">Web</span><span class="skill-pct">80%</span></div><div class="skill-name">CSS3</div><div class="skill-track" role="meter" aria-label="CSS3" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80"><span></span></div></li>
-        <li class="skill-card" data-cat="web" style="--pct:78"><div class="skill-top"><span class="skill-cat">Web</span><span class="skill-pct">78%</span></div><div class="skill-name">Bootstrap 5</div><div class="skill-track" role="meter" aria-label="Bootstrap 5" aria-valuemin="0" aria-valuemax="100" aria-valuenow="78"><span></span></div></li>
-        <li class="skill-card" data-cat="web" style="--pct:65"><div class="skill-top"><span class="skill-cat">Web</span><span class="skill-pct">65%</span></div><div class="skill-name">JavaScript</div><div class="skill-track" role="meter" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span></span></div></li>
-        <li class="skill-card" data-cat="lang" style="--pct:60"><div class="skill-top"><span class="skill-cat">Lang</span><span class="skill-pct">60%</span></div><div class="skill-name">PHP</div><div class="skill-track" role="meter" aria-label="PHP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><span></span></div></li>
-        <li class="skill-card" data-cat="lang" style="--pct:55"><div class="skill-top"><span class="skill-cat">Lang</span><span class="skill-pct">55%</span></div><div class="skill-name">MySQL</div><div class="skill-track" role="meter" aria-label="MySQL" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span></span></div></li>
-        <li class="skill-card" data-cat="lang" style="--pct:50"><div class="skill-top"><span class="skill-cat">Lang</span><span class="skill-pct">50%</span></div><div class="skill-name">C++</div><div class="skill-track" role="meter" aria-label="C++" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div></li>
-        <li class="skill-card" data-cat="lang" style="--pct:48"><div class="skill-top"><span class="skill-cat">Lang</span><span class="skill-pct">48%</span></div><div class="skill-name">Python</div><div class="skill-track" role="meter" aria-label="Python" aria-valuemin="0" aria-valuemax="100" aria-valuenow="48"><span></span></div></li>
-        <li class="skill-card" data-cat="tool" style="--pct:90"><div class="skill-top"><span class="skill-cat">Tool</span><span class="skill-pct">90%</span></div><div class="skill-name">VS Code</div><div class="skill-track" role="meter" aria-label="VS Code" aria-valuemin="0" aria-valuemax="100" aria-valuenow="90"><span></span></div></li>
-        <li class="skill-card" data-cat="tool" style="--pct:65"><div class="skill-top"><span class="skill-cat">Tool</span><span class="skill-pct">65%</span></div><div class="skill-name">Git / GitHub</div><div class="skill-track" role="meter" aria-label="Git and GitHub" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"><span></span></div></li>
-        <li class="skill-card" data-cat="tool" style="--pct:72"><div class="skill-top"><span class="skill-cat">Tool</span><span class="skill-pct">72%</span></div><div class="skill-name">XAMPP</div><div class="skill-track" role="meter" aria-label="XAMPP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><span></span></div></li>
-        <li class="skill-card" data-cat="tool" style="--pct:55"><div class="skill-top"><span class="skill-cat">Tool</span><span class="skill-pct">55%</span></div><div class="skill-name">Figma</div><div class="skill-track" role="meter" aria-label="Figma" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><span></span></div></li>
-        <li class="skill-card" data-cat="learning" style="--pct:25"><div class="skill-top"><span class="skill-cat">Learning</span><span class="skill-pct">25%</span></div><div class="skill-name">React</div><div class="skill-track" role="meter" aria-label="React" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25"><span></span></div></li>
-        <li class="skill-card" data-cat="learning" style="--pct:20"><div class="skill-top"><span class="skill-cat">Learning</span><span class="skill-pct">20%</span></div><div class="skill-name">Node.js</div><div class="skill-track" role="meter" aria-label="Node.js" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><span></span></div></li>
-        <li class="skill-card" data-cat="learning" style="--pct:15"><div class="skill-top"><span class="skill-cat">Learning</span><span class="skill-pct">15%</span></div><div class="skill-name">TypeScript</div><div class="skill-track" role="meter" aria-label="TypeScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="15"><span></span></div></li>
+        <li class="skill-card" data-cat="sec"><span class="skill-cat">Security</span><h3 class="skill-name">Email analysis</h3><p class="skill-use"><a href="#project/phish-classifier">Phish Classifier</a></p></li>
+        <li class="skill-card" data-cat="sec"><span class="skill-cat">Security</span><h3 class="skill-name">scikit-learn</h3><p class="skill-use"><a href="#project/phish-classifier">Phish Classifier</a></p></li>
+        <li class="skill-card" data-cat="sec"><span class="skill-cat">Security</span><h3 class="skill-name">Local LLMs</h3><p class="skill-use"><a href="#project/phish-classifier">Phish Classifier</a></p></li>
+        <li class="skill-card" data-cat="sec"><span class="skill-cat">Security</span><h3 class="skill-name">Password hashing</h3><p class="skill-use"><a href="#project/petals">Petals</a></p></li>
+        <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">Python</h3><p class="skill-use"><a href="#project/phish-classifier">Phish Classifier</a>, <a href="#project/petals">Petals</a>, <a href="#project/war-on-drugs">War on Drugs</a></p></li>
+        <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">Flask</h3><p class="skill-use"><a href="#project/petals">Petals</a></p></li>
+        <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">SQL</h3><p class="skill-use"><a href="#project/petals">Petals</a> (SQLite), <a href="#project/pagloat">Pagloat</a> (MySQL)</p></li>
+        <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">PHP</h3><p class="skill-use"><a href="#project/pagloat">Pagloat</a></p></li>
+        <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">C++</h3><p class="skill-use">No public project yet</p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">JavaScript</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a>, <a href="#project/hardstuck">hardstuck.gg</a>, <a href="#project/act-02">Act 02</a></p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">Bootstrap 5</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a>, <a href="#project/petals">Petals</a>, <a href="#project/act-02">Act 02</a></p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">REST APIs</h3><p class="skill-use"><a href="#project/hardstuck">hardstuck.gg</a>, <a href="#project/midterms">Midterms</a></p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">HTML and CSS</h3><p class="skill-use">Every site here</p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">Three.js</h3><p class="skill-use">The lock on this cover</p></li>
+        <li class="skill-card" data-cat="tool"><span class="skill-cat">Tool</span><h3 class="skill-name">Git / GitHub</h3><p class="skill-use">This site and its repos</p></li>
+        <li class="skill-card" data-cat="tool"><span class="skill-cat">Tool</span><h3 class="skill-name">Figma</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a> and this site</p></li>
+        <li class="skill-card" data-cat="tool"><span class="skill-cat">Tool</span><h3 class="skill-name">XAMPP</h3><p class="skill-use"><a href="#project/pagloat">Pagloat</a></p></li>
+        <li class="skill-card" data-cat="tool"><span class="skill-cat">Tool</span><h3 class="skill-name">VS Code</h3><p class="skill-use">Where I write it all</p></li>
+        <li class="skill-card" data-cat="learning"><span class="skill-cat">Learning</span><h3 class="skill-name">React</h3><p class="skill-use">Learning now</p></li>
+        <li class="skill-card" data-cat="learning"><span class="skill-cat">Learning</span><h3 class="skill-name">Node.js</h3><p class="skill-use">Learning now</p></li>
+        <li class="skill-card" data-cat="learning"><span class="skill-cat">Learning</span><h3 class="skill-name">TypeScript</h3><p class="skill-use">Learning now</p></li>
       </ul>
     </div>
   </section>
@@ -336,16 +355,18 @@
           <button type="button" class="view-btn" id="btn-index" data-view="index" aria-pressed="false">
             <i class="bi bi-list" aria-hidden="true"></i> Index
           </button>
-          <button type="button" class="view-btn" id="btn-grid" data-view="grid" aria-pressed="false">
-            <i class="bi bi-arrow-left-right" aria-hidden="true"></i> Marquee
-          </button>
           <button type="button" class="view-btn active" id="btn-ring" data-view="ring" aria-pressed="true">
             <i class="bi bi-record-circle" aria-hidden="true"></i> <span class="d-none d-sm-inline">3D Ring</span><span class="d-sm-none">3D</span>
           </button>
         </div>
       </div>
 
-      <!-- Index view (editorial table of contents) -->
+      <div class="project-filter-row">
+        <div class="skill-filter-bar" id="project-filter" role="group" aria-label="Filter projects by skill"></div>
+        <p class="filter-status" id="filter-status" aria-live="polite"></p>
+      </div>
+
+      <!-- Index view (editorial table of contents; also shows filter results) -->
       <div id="projects-index-view" hidden>
         <ol class="project-index" id="project-index"></ol>
         <div class="index-preview" id="index-preview" aria-hidden="true"><img src="data:," alt="" width="300" height="225" /></div>
@@ -361,7 +382,7 @@
 
         <div class="ring-mobile-bar" aria-hidden="true">
           <div class="ring-dots" id="ring-dots"></div>
-          <span class="ring-mobile-count" id="ring-mobile-count">01 / 10 · swipe</span>
+          <span class="ring-mobile-count" id="ring-mobile-count">01 / 7 · swipe</span>
         </div>
 
         <div class="ring-panel">
@@ -370,7 +391,7 @@
               <span class="ring-num" id="ring-num">Nº 01 · Featured</span>
               <span id="ring-badge"></span>
             </div>
-            <h3 class="ring-title" id="ring-title">Cofftail</h3>
+            <h3 class="ring-title" id="ring-title">Phish Classifier</h3>
             <p class="ring-desc" id="ring-desc"></p>
             <ul class="tag-list" id="ring-tags"></ul>
             <div class="ring-actions">
@@ -380,7 +401,7 @@
           </div>
 
           <div class="ring-controls">
-            <div class="ring-counter" aria-hidden="true"><span id="ring-current">01</span><em>/ 10</em></div>
+            <div class="ring-counter" aria-hidden="true"><span id="ring-current">01</span><em>/ 07</em></div>
             <div class="ring-progress" id="ring-progress" aria-hidden="true"></div>
             <div class="ring-arrows">
               <span class="ring-hint" aria-hidden="true">drag · scroll · ← → keys</span>
@@ -390,13 +411,11 @@
           </div>
         </div>
         <p class="visually-hidden" aria-live="polite" id="ring-live"></p>
-      </div>
-    </div>
 
-    <!-- Marquee view (full-bleed) -->
-    <div id="projects-grid-view" hidden>
-      <div class="marquee-wrapper">
-        <div class="marquee-track" id="marquee-track"></div>
+        <div class="early">
+          <div class="early-head"><h3>Early <em>work</em></h3><span>School activities</span></div>
+          <ul class="early-list" id="early-list"></ul>
+        </div>
       </div>
     </div>
 
@@ -424,6 +443,11 @@
           <h3 class="pmodal-title" id="pmodal-title"></h3>
           <p class="pmodal-tagline" id="pmodal-tagline"></p>
           <p class="pmodal-desc" id="pmodal-desc"></p>
+          <dl class="pmodal-study" id="pmodal-study" hidden>
+            <dt>The problem</dt><dd id="pmodal-problem"></dd>
+            <dt>What I built</dt><dd id="pmodal-built"></dd>
+            <dt>What I learned</dt><dd id="pmodal-learned"></dd>
+          </dl>
           <div id="pmodal-features-wrap">
             <div class="pmodal-rule"></div>
             <p class="pmodal-label">What's inside</p>
@@ -455,7 +479,6 @@
           <div class="section-label">Nº 04 — Testimonials</div>
           <h2 class="section-title">Letters to the <em>Editor</em></h2>
         </div>
-        <span class="section-meta">p. 04</span>
       </div>
 
       <div class="row g-4 letters">
@@ -463,7 +486,6 @@
           <figure class="letter" style="--tilt:-1.2deg">
             <div class="letter-top">
               <span class="letter-mark" aria-hidden="true">“</span>
-              <span class="letter-no">Letter Nº 01</span>
             </div>
             <blockquote class="letter-quote">He takes feedback seriously and always comes back with something better.</blockquote>
             <figcaption class="letter-sig">
@@ -476,7 +498,6 @@
           <figure class="letter letter-rose" style="--tilt:0.8deg">
             <div class="letter-top">
               <span class="letter-mark" aria-hidden="true">“</span>
-              <span class="letter-no">Letter Nº 02</span>
             </div>
             <blockquote class="letter-quote">Gab made sure the code was clean and the design was on point.</blockquote>
             <figcaption class="letter-sig">
@@ -489,7 +510,6 @@
           <figure class="letter" style="--tilt:-0.4deg">
             <div class="letter-top">
               <span class="letter-mark" aria-hidden="true">“</span>
-              <span class="letter-no">Letter Nº 03</span>
             </div>
             <blockquote class="letter-quote">Fast learner, good communicator, very solid developer.</blockquote>
             <figcaption class="letter-sig">
@@ -510,7 +530,6 @@
           <div class="section-label">Nº 05 — Contact</div>
           <h2 class="section-title contact-title">Write <em>In.</em></h2>
         </div>
-        <span class="section-meta">p. 05</span>
       </div>
 
       <div class="contact-grid">
@@ -574,7 +593,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=12"></script>
 </body>
 
 </html>

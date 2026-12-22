@@ -27,26 +27,6 @@ $$('#mobile-menu a').forEach((a) => a.addEventListener('click', () => {
   if (window.bootstrap && menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
 }));
 
-/* ── TYPED ROLE ────────────────────────────────────────── */
-(function typedRole() {
-  const el = $('#typed-role');
-  if (!el || prefersReduced()) return;
-  const roles = ['Security-minded developer', 'Aspiring cybersecurity specialist', 'Student developer', 'Iskolar ng Bayan'];
-  let ri = 0, ci = roles[0].length, deleting = true;
-  function tick() {
-    const word = roles[ri];
-    if (!deleting) {
-      el.textContent = word.slice(0, ++ci);
-      if (ci === word.length) { deleting = true; setTimeout(tick, 2200); return; }
-    } else {
-      el.textContent = word.slice(0, --ci);
-      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
-    }
-    setTimeout(tick, deleting ? 45 : 85);
-  }
-  setTimeout(tick, 2600);
-})();
-
 /* ── SCROLL REVEAL ─────────────────────────────────────── */
 const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
@@ -58,14 +38,10 @@ const revealIO = new IntersectionObserver((entries) => {
 }, { threshold: 0.1 });
 $$('.reveal').forEach((el) => revealIO.observe(el));
 
-/* ── SKILLS: meters + filter ───────────────────────────── */
+/* ── SKILLS: filter ───────────────────────────── */
 (function skills() {
   const grid = $('#skills-grid');
   if (!grid) return;
-  new IntersectionObserver((entries, obs) => {
-    if (entries.some((e) => e.isIntersecting)) { grid.classList.add('filled'); obs.disconnect(); }
-  }, { threshold: 0.15 }).observe(grid);
-
   $$('.skill-filter-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       $$('.skill-filter-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
@@ -158,7 +134,7 @@ $$('.reveal').forEach((el) => revealIO.observe(el));
 })();
 
 /* ═══════════════════════════════════════════════════════════
-   PROJECTS — data (Figma order)
+   PROJECTS — data
    ═══════════════════════════════════════════════════════════ */
 const BADGES = {
   featured: { cls: 'badge-featured', label: '★ Featured' },
@@ -167,7 +143,29 @@ const BADGES = {
   progress: { cls: 'badge-progress', label: 'In progress' },
 };
 
+/* Strongest work first. `early: true` = school activities, kept last: they sit under
+   "Early work" and stay out of the ring. `skills` feeds the filter; `study` is the case study. */
 const projects = [
+  {
+    title: 'Phish Classifier',
+    slug: 'phish-classifier',
+    badge: 'progress',
+    tagline: 'Catching link-text lies in .eml',
+    desc: 'A Python tool that reads a raw .eml email, flags links whose visible text does not match the real URL, and spots urgency wording and spoofed senders. A trained model decides if it is phishing, and a locally run LLM explains why in plain language.',
+    features: ['Parses raw .eml files', 'Flags link text / URL mismatches', 'Spots urgency wording and spoofed senders', 'Phishing verdict with a confidence score', 'Plain-language explanation from a locally run LLM'],
+    tags: ['Python', 'Local LLMs', 'Security'],
+    coverTags: 'Python · Local LLMs · Security',
+    img: 'static/phish-classifier.webp',
+    fig: 'A suspicious .eml, flagged: text/URL mismatch, urgency, spoofed sender.',
+    repo: 'https://github.com/Patdu-G/Email-Phishing-Classifier-with-AI-Integration',
+    skills: ['Security', 'Python'],
+    study: {
+      problem: 'Phishing works because the lie is hard to see: a link that reads paypal.com and goes somewhere else, or a sender name that does not match the address.',
+      built: 'A Python tool that turns an email into 11 signals, from failed sender checks to look-alike domains. A logistic regression model, trained on 444 emails, makes the call. A local LLM then explains it, using only the evidence the model saw. On 112 emails it had never seen, it got 107 right and missed 1 of the 40 phishing emails.',
+      learned: 'The mistakes taught me more than the accuracy score. Going through them one by one showed that scaling rare yes/no signals made them count far too much, and that the three sender checks (SPF, DKIM and DMARC) mostly repeat each other, so they became one score.',
+    },
+    featured: true,
+  },
   {
     title: 'Cofftail',
     slug: 'cofftail',
@@ -183,6 +181,32 @@ const projects = [
     phone: 'static/cofftail-mobile.webp',
     fig: 'Day theme on desktop, home on a phone. Night mode flips the palette to espresso.',
     repo: 'https://github.com/Patdu-G/Cofftail',
+    skills: ['JavaScript', 'Bootstrap'],
+    study: {
+      problem: 'People checking a café on their phone want three things: is it open, what is on the menu, and can I book.',
+      built: 'A two-page site that answers those first: a live open/closed status, a menu with search and filters, and a booking form that opens WhatsApp with the message already written. Photos and prices are samples until the café supplies its own.',
+      learned: '“Open now” is harder than it looks. On Thursdays the café closes past midnight, so the check has to look at yesterday’s hours too, and always in Manila time, wherever the visitor is.',
+    },
+    live: 'https://patdu-g.github.io/Cofftail/',
+  },
+  {
+    title: 'Petals',
+    slug: 'petals',
+    badge: 'updated',
+    tagline: 'Now on Flask + SQLite',
+    desc: 'A niche perfume store for designer and artisan scents, rebuilt from PHP to a Python Flask backend with a SQLite database and a Bootstrap 5 front end.',
+    features: ['Rebuilt on Flask with a SQLite database', 'Member sign-up and log-in, with hashed passwords', 'Designer and artisan fragrance catalogue', 'Bootstrap 5 front end'],
+    tags: ['Python', 'Flask', 'SQLite', 'Bootstrap 5'],
+    coverTags: 'Python · Flask · SQLite · BS5',
+    img: 'static/petals.webp',
+    fig: 'The members\' sign-up page.',
+    repo: 'https://github.com/Patdu-G/Petals',
+    skills: ['Security', 'Python', 'Flask', 'Bootstrap'],
+    study: {
+      problem: 'A shop has to keep accounts, prices and stock right, even when someone tampers with the page.',
+      built: 'A Flask rebuild of my PHP perfume shop, with hashed passwords, search by scent note, product pages, a bag and a demo checkout. Products live in SQLite.',
+      learned: 'Never trust the browser with the numbers. The price is worked out on the server, and stock is checked twice: when an item goes in the bag, and again when the order is placed.',
+    },
   },
   {
     title: 'hardstuck.gg',
@@ -196,32 +220,7 @@ const projects = [
     img: 'static/hardstuck.webp',
     fig: 'A from-scratch redesign of my midterm project.',
     repoNote: 'Repo coming soon',
-  },
-  {
-    title: 'Petals',
-    slug: 'petals',
-    badge: 'updated',
-    tagline: 'Now on Flask + SQLite',
-    desc: 'A niche perfume store for designer and artisan scents, rebuilt from PHP to a Python Flask backend with a SQLite database and a Bootstrap 5 front end.',
-    features: ['Rebuilt on Flask with a SQLite database', 'Member sign-up and log-in', 'Designer and artisan fragrance catalogue', 'Bootstrap 5 front end'],
-    tags: ['Python', 'Flask', 'SQLite', 'Bootstrap 5'],
-    coverTags: 'Python · Flask · SQLite · BS5',
-    img: 'static/petals.webp',
-    fig: 'The members\' sign-up page.',
-    repo: 'https://github.com/Patdu-G/Petals',
-  },
-  {
-    title: 'Phish Classifier',
-    slug: 'phish-classifier',
-    badge: 'progress',
-    tagline: 'Catching link-text lies in .eml',
-    desc: 'A Python tool that reads a raw .eml email, flags links whose visible text does not match the real URL, and spots urgency wording and spoofed senders. A trained model decides if it is phishing, and a locally run LLM explains why in plain language.',
-    features: ['Parses raw .eml files', 'Flags link text / URL mismatches', 'Spots urgency wording and spoofed senders', 'Phishing verdict with a confidence score', 'Plain-language explanation from a locally run LLM'],
-    tags: ['Python', 'Local LLMs', 'Security'],
-    coverTags: 'Python · Local LLMs · Security',
-    img: 'static/phish-classifier.webp',
-    fig: 'A suspicious .eml, flagged: text/URL mismatch, urgency, spoofed sender.',
-    repo: 'https://github.com/Patdu-G/Email-Phishing-Classifier-with-AI-Integration',
+    skills: ['JavaScript'],
   },
   {
     title: 'Pagloat',
@@ -234,15 +233,7 @@ const projects = [
     tags: ['PHP', 'MySQL', 'Bootstrap', 'XAMPP'],
     coverTags: 'PHP · MySQL · Bootstrap · XAMPP',
     img: 'static/paglaot.webp',
-  },
-  {
-    title: 'War on Drugs',
-    slug: 'war-on-drugs',
-    tagline: '2D shooter, political commentary',
-    desc: 'A 2D shooter game built in Python as a political commentary piece. Explores serious social themes through the lens of interactive media.',
-    tags: ['Python', 'pygame'],
-    coverTags: 'Python · pygame',
-    img: 'static/warpics.webp',
+    skills: ['PHP', 'Bootstrap'],
   },
   {
     title: 'survAIval',
@@ -255,28 +246,17 @@ const projects = [
     tags: ['Web App', 'Community', 'Announcements', 'Incident Reports'],
     coverTags: 'Web App · Community',
     img: 'static/survive.webp',
+    skills: [],
   },
   {
-    title: 'Act 01 — Bento',
-    slug: 'act-01',
-    tagline: 'Iron Man vs. Dr. Doom, in a grid',
-    desc: 'A class activity on bento layouts: one page that sets Iron Man against Dr. Doom. Five tiles of comic art, a portrait and bold titles lock together on a 12-column CSS Grid, with a colour for each side.',
-    features: ['12-column CSS Grid with tiles that span rows and columns', 'Red for Iron Man, green for Doom', 'Images cropped to fit every tile'],
-    tags: ['HTML', 'CSS Grid', 'Bootstrap 5'],
-    coverTags: 'HTML · CSS Grid · BS5',
-    img: 'static/act01.webp',
-    live: 'https://patdu-g.github.io/Academics/Act_01_Bento/',
-  },
-  {
-    title: 'Act 02 — POP!UP',
-    slug: 'act-02',
-    tagline: 'Funko Pop storefront',
-    desc: 'A class activity: the front page of POP!UP, a made-up Funko Pop shop. JavaScript classes build all 12 product cards, sorted into Marvel, Jujutsu Kaisen, Halloween and WWE. Hovering a card swaps its product photo. A front-end design only, so the cart and search are for show.',
-    features: ['Product cards and sections built from JavaScript classes', 'Second product photo on hover', 'A badge and button colour for each fandom', 'Responsive Bootstrap 5 layout'],
-    tags: ['HTML', 'JavaScript', 'Bootstrap 5'],
-    coverTags: 'HTML · JS · Bootstrap 5',
-    img: 'static/act02.webp',
-    live: 'https://patdu-g.github.io/Academics/Act_02/',
+    title: 'War on Drugs',
+    slug: 'war-on-drugs',
+    tagline: '2D shooter, political commentary',
+    desc: 'A 2D shooter game built in Python as a political commentary piece. Explores serious social themes through the lens of interactive media.',
+    tags: ['Python', 'pygame'],
+    coverTags: 'Python · pygame',
+    img: 'static/warpics.webp',
+    skills: ['Python'],
   },
   {
     title: 'Midterms',
@@ -288,9 +268,39 @@ const projects = [
     coverTags: 'JS · REST API · BS5',
     img: 'static/midterms.webp',
     live: 'https://patdu-g.github.io/Academics/midterms/',
+    skills: ['JavaScript', 'Bootstrap'],
+    early: true,
+  },
+  {
+    title: 'Act 02 — POP!UP',
+    slug: 'act-02',
+    tagline: 'Funko Pop storefront',
+    desc: 'A class activity: the front page of POP!UP, a made-up Funko Pop shop. JavaScript classes build all 12 product cards, sorted into Marvel, Jujutsu Kaisen, Halloween and WWE. Hovering a card swaps its product photo. A front-end design only, so the cart and search are for show.',
+    features: ['Product cards and sections built from JavaScript classes', 'Second product photo on hover', 'A badge and button colour for each fandom', 'Responsive Bootstrap 5 layout'],
+    tags: ['HTML', 'JavaScript', 'Bootstrap 5'],
+    coverTags: 'HTML · JS · Bootstrap 5',
+    img: 'static/act02.webp',
+    live: 'https://patdu-g.github.io/Academics/Act_02/',
+    skills: ['JavaScript', 'Bootstrap'],
+    early: true,
+  },
+  {
+    title: 'Act 01 — Bento',
+    slug: 'act-01',
+    tagline: 'Iron Man vs. Dr. Doom, in a grid',
+    desc: 'A class activity on bento layouts: one page that sets Iron Man against Dr. Doom. Five tiles of comic art, a portrait and bold titles lock together on a 12-column CSS Grid, with a colour for each side.',
+    features: ['12-column CSS Grid with tiles that span rows and columns', 'Red for Iron Man, green for Doom', 'Images cropped to fit every tile'],
+    tags: ['HTML', 'CSS Grid', 'Bootstrap 5'],
+    coverTags: 'HTML · CSS Grid · BS5',
+    img: 'static/act01.webp',
+    live: 'https://patdu-g.github.io/Academics/Act_01_Bento/',
+    skills: ['Bootstrap'],
+    early: true,
   },
 ];
 const TOTAL = projects.length;
+const RING_TOTAL = projects.filter((p) => !p.early).length;
+const FILTERS = ['Security', 'Python', 'Flask', 'PHP', 'JavaScript', 'Bootstrap'];
 
 const badgeHTML = (key) => {
   const b = BADGES[key];
@@ -316,7 +326,8 @@ function buildProjectIndex() {
   const previewImg = preview ? $('img', preview) : null;
 
   list.innerHTML = projects.map((p, i) => (
-    '<li>' +
+    (p.early && !projects[i - 1].early ? '<li class="index-group" id="index-early"><h3>Early <em>work</em></h3><span>School activities</span></li>' : '') +
+    `<li class="${p.early ? 'is-early' : ''}" data-row="${i}">` +
     `<button type="button" class="index-row" data-index="${i}">` +
     `<span class="index-num">${pad2(i + 1)}</span>` +
     `<span class="index-title"><span class="index-title-text">${esc(p.title)}</span>${badgeHTML(p.badge)}</span>` +
@@ -343,20 +354,8 @@ function buildProjectIndex() {
   }
 }
 
-/* ── MARQUEE VIEW ──────────────────────────────────────── */
-function buildMarquee() {
-  const track = $('#marquee-track');
-  if (!track || track.dataset.built === '1') return;
-  const set = (dup) => projects.map((p, i) => (
-    `<button type="button" class="cover-card" data-index="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}>${coverHTML(p, i)}</button>`
-  )).join('');
-  track.innerHTML = set(false) + set(true);
-  track.dataset.built = '1';
-  $$('.cover-card', track).forEach((card) => card.addEventListener('click', () => openProject(+card.dataset.index, card)));
-}
-
 /* ── VIEW TOGGLE ───────────────────────────────────────── */
-const views = { index: '#projects-index-view', grid: '#projects-grid-view', ring: '#projects-ring-view' };
+const views = { index: '#projects-index-view', ring: '#projects-ring-view' };
 function setProjectView(view) {
   Object.entries(views).forEach(([key, sel]) => { $(sel).hidden = key !== view; });
   $$('.view-btn').forEach((b) => {
@@ -365,10 +364,46 @@ function setProjectView(view) {
     b.setAttribute('aria-pressed', String(on));
   });
   if (view === 'index') buildProjectIndex();
-  if (view === 'grid') buildMarquee();
   if (view === 'ring') ring.layout();
 }
-$$('.view-btn').forEach((b) => b.addEventListener('click', () => setProjectView(b.dataset.view)));
+// The ring always shows the full set, so going back to it clears the filter
+$$('.view-btn').forEach((b) => b.addEventListener('click', () => {
+  if (b.dataset.view === 'ring') setProjectFilter('all', false);
+  setProjectView(b.dataset.view);
+}));
+
+/* ── FILTER BY SKILL: results show in the Index list ───── */
+function setProjectFilter(skill, show = true) {
+  $$('#project-filter .skill-filter-btn').forEach((b) => {
+    const on = b.dataset.skill === skill;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if (show && skill !== 'all') setProjectView('index');
+  const rows = $$('#project-index [data-row]');
+  let shown = 0;
+  let early = 0;
+  rows.forEach((li) => {
+    const p = projects[li.dataset.row];
+    const match = skill === 'all' || p.skills.includes(skill);
+    li.hidden = !match;
+    if (match) { shown++; if (p.early) early++; }
+  });
+  if (rows.length) $('#index-early').hidden = !early;
+  $('#filter-status').textContent = skill === 'all' ? '' : `${shown} ${shown === 1 ? 'project uses' : 'projects use'} ${skill}`;
+}
+$('#project-filter').innerHTML = ['all', ...FILTERS].map((s) => {
+  const n = s === 'all' ? TOTAL : projects.filter((p) => p.skills.includes(s)).length;
+  return `<button type="button" class="skill-filter-btn${s === 'all' ? ' active' : ''}" data-skill="${s}" aria-pressed="${s === 'all'}">${s === 'all' ? 'All' : s} <span class="filter-n">${n}</span></button>`;
+}).join('');
+$$('#project-filter .skill-filter-btn').forEach((b) => b.addEventListener('click', () => setProjectFilter(b.dataset.skill)));
+
+/* ── EARLY WORK: the school activities, under the ring ─── */
+$('#early-list').innerHTML = projects.map((p, i) => (p.early ? (
+  `<li><a class="early-card" href="#project/${p.slug}">` +
+  `<img src="${p.img}" alt="" width="96" height="72" loading="lazy" />` +
+  `<span><span class="early-title">${esc(p.title)}</span><span class="early-tagline">${esc(p.tagline)}</span></span></a></li>`
+) : '')).join('');
 
 /* ═══════════════════════════════════════════════════════════
    3D RING (CSS 3D transforms) — desktop ring, mobile coverflow
@@ -377,17 +412,19 @@ $$('.view-btn').forEach((b) => b.addEventListener('click', () => setProjectView(
 const ring = (function createRing() {
   const stage = $('#ring-stage');
   const ringEl = $('#ring');
-  const STEP = 360 / TOTAL;              // 36° per slot
+  const STEP = 360 / RING_TOTAL;              // degrees per slot
   let pos = 0;                            // continuous position, in slots
   let active = 0;
   let isFlow = mobileMQ.matches;
-  const wrap = (d) => ((d % TOTAL) + TOTAL + TOTAL / 2) % TOTAL - TOTAL / 2;   // -> [-5, 5)
-  const mod = (n) => ((Math.round(n) % TOTAL) + TOTAL) % TOTAL;
+  const wrap = (d) => ((d % RING_TOTAL) + RING_TOTAL + RING_TOTAL / 2) % RING_TOTAL - RING_TOTAL / 2;   // shortest way round
+  const mod = (n) => ((Math.round(n) % RING_TOTAL) + RING_TOTAL) % RING_TOTAL;
 
   // Build the cards
-  ringEl.innerHTML = projects.map((p, i) => (
+  const ringProjects = projects.slice(0, RING_TOTAL);
+  ringEl.style.setProperty('--step', `${STEP}deg`);
+  ringEl.innerHTML = ringProjects.map((p, i) => (
     `<div class="ring-slot" style="--i:${i}">` +
-    `<button type="button" class="ring-face ring-card cover-card" data-index="${i}" tabindex="-1" aria-label="${esc(`${p.title}, project ${i + 1} of ${TOTAL}`)}">${coverHTML(p, i, i < 2 || i > TOTAL - 2 ? '' : 'loading="lazy"')}</button>` +
+    `<button type="button" class="ring-face ring-card cover-card" data-index="${i}" tabindex="-1" aria-label="${esc(`${p.title}, project ${i + 1} of ${RING_TOTAL}`)}">${coverHTML(p, i, i < 2 || i > RING_TOTAL - 2 ? '' : 'loading="lazy"')}</button>` +
     // Card backs are pure decoration: their text is CSS-generated so it stays out of the accessibility tree.
     `<div class="ring-face ring-back" aria-hidden="true"><span class="ring-back-mono" data-t="pgp.dev_ · Issue Nº 04"></span>` +
     `<span class="ring-back-mid"><span class="ring-back-num" data-t="Nº ${pad2(i + 1)}"></span><span class="ring-back-sub" data-t="turn the ring to read"></span></span>` +
@@ -398,8 +435,8 @@ const ring = (function createRing() {
   const cards = $$('.ring-card', ringEl);
 
   // Progress + dots
-  $('#ring-progress').innerHTML = projects.map(() => '<i></i>').join('');
-  $('#ring-dots').innerHTML = projects.map(() => '<i></i>').join('');
+  $('#ring-progress').innerHTML = ringProjects.map(() => '<i></i>').join('');
+  $('#ring-dots').innerHTML = ringProjects.map(() => '<i></i>').join('');
   const segs = $$('#ring-progress i');
   const dots = $$('#ring-dots i');
 
@@ -432,24 +469,21 @@ const ring = (function createRing() {
     $('#ring-desc').textContent = p.desc;
     $('#ring-tags').innerHTML = p.tags.map((t) => `<li>${esc(t)}</li>`).join('');
     const repo = $('#ring-repo');
-    if (p.repo) {
-      repo.href = p.repo;
+    const link = p.live || p.repo;
+    if (link) {
+      repo.href = link;
       repo.removeAttribute('aria-disabled');
       repo.classList.remove('is-disabled');
-      repo.innerHTML = 'GitHub repo <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
-    } else if (p.live) {
-      repo.href = p.live;
-      repo.removeAttribute('aria-disabled');
-      repo.classList.remove('is-disabled');
-      repo.innerHTML = 'Live page <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+      repo.innerHTML = `${p.live ? 'Live site' : 'GitHub repo'} <i class="bi bi-arrow-up-right" aria-hidden="true"></i>`;
     } else {
       repo.removeAttribute('href');
       repo.setAttribute('aria-disabled', 'true');
       repo.classList.add('is-disabled');
       repo.textContent = p.repoNote || 'No public link yet';
     }
+    $('#ring-open').firstChild.textContent = p.study ? 'Read the case study ' : 'View project ';
     $('#ring-current').textContent = pad2(active + 1);
-    $('#ring-mobile-count').textContent = `${pad2(active + 1)} / ${TOTAL} · swipe`;
+    $('#ring-mobile-count').textContent = `${pad2(active + 1)} / ${RING_TOTAL} · swipe`;
     segs.forEach((s, i) => s.classList.toggle('on', i === active));
     dots.forEach((s, i) => s.classList.toggle('on', i === active));
     cards.forEach((c, i) => {
@@ -464,7 +498,7 @@ const ring = (function createRing() {
   function announce() {
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => {
-      $('#ring-live').textContent = `Project ${active + 1} of ${TOTAL}: ${projects[active].title}`;
+      $('#ring-live').textContent = `Project ${active + 1} of ${RING_TOTAL}: ${projects[active].title}`;
     }, 350);
   }
 
@@ -508,7 +542,7 @@ const ring = (function createRing() {
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
     else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
-    else if (e.key === 'End') { e.preventDefault(); goTo(TOTAL - 1); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(RING_TOTAL - 1); }
     else if (e.key === 'Enter' && e.target === stage) { e.preventDefault(); openProject(active, stage); }
   });
 
@@ -621,6 +655,7 @@ const modal = (function createModal() {
   const overlay = $('#pmodal-overlay');
   const dialog = $('#pmodal');
   let opener = null;
+  let locked = false;
   let current = 0;
 
   function fill(i) {
@@ -636,11 +671,14 @@ const modal = (function createModal() {
     if (hasPhone) { phone.src = p.phone; phone.alt = `${p.title} on a phone`; } else { phone.removeAttribute('src'); phone.alt = ''; }
     $('#pmodal-figtext').textContent = p.fig || p.tagline;
 
-    $('#pmodal-num').textContent = `Nº ${pad2(i + 1)} / ${TOTAL}` + (p.featured && p.badge !== 'featured' ? ' · Featured' : '');
+    $('#pmodal-num').textContent = p.early ? 'Early work' : numLabel(i);
     $('#pmodal-badge').innerHTML = badgeHTML(p.badge);
     $('#pmodal-title').textContent = p.title;
     $('#pmodal-tagline').textContent = p.tagline;
     $('#pmodal-desc').textContent = p.modalDesc || p.desc;
+    $('#pmodal-study').hidden = !p.study;
+    $('#pmodal-desc').hidden = !!p.study;
+    if (p.study) ['problem', 'built', 'learned'].forEach((k) => { $(`#pmodal-${k}`).textContent = p.study[k]; });
     const feats = p.features || [];
     $('#pmodal-features-wrap').hidden = !feats.length;
     $('#pmodal-features').innerHTML = feats.map((f) => `<li>${esc(f)}</li>`).join('');
@@ -648,11 +686,18 @@ const modal = (function createModal() {
 
     const arrow = ' <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
     let actions = '';
-    if (p.live) actions += `<a class="btn-pill" href="${p.live}" target="_blank" rel="noopener">View project${arrow}</a>`;
+    if (p.live) actions += `<a class="btn-pill" href="${p.live}" target="_blank" rel="noopener">${p.early ? 'View project' : 'View live site'}${arrow}</a>`;
     if (p.repo) actions += `<a class="btn-pill ${p.live ? 'btn-pill-ghost' : ''}" href="${p.repo}" target="_blank" rel="noopener">${esc(p.repo.replace(/^https?:\/\//, ''))}${arrow}</a>`;
     else if (p.repoNote) actions += `<span class="btn-pill is-disabled" aria-disabled="true">${esc(p.repoNote)}</span>`;
     if (!p.live && !p.repo && !p.repoNote) actions += '<span class="btn-pill is-disabled" aria-disabled="true">Link coming soon</span>';
+    actions += '<button type="button" class="btn-pill btn-pill-ghost" id="pmodal-copy"><span aria-live="polite">Copy link</span></button>';
     $('#pmodal-actions').innerHTML = actions;
+    $('#pmodal-copy').addEventListener('click', async (e) => {
+      const label = e.currentTarget.firstElementChild;
+      const link = `${location.origin}${location.pathname}#project/${p.slug}`;
+      try { await navigator.clipboard.writeText(link); label.textContent = 'Link copied'; } catch (_) { label.textContent = 'Copy it from the address bar'; }
+      setTimeout(() => { label.textContent = 'Copy link'; }, 2500);
+    });
 
     const url = p.live || p.repo;
     const qrWrap = $('#pmodal-qr-wrap');
@@ -675,22 +720,44 @@ const modal = (function createModal() {
     opener = from || document.activeElement;
     fill(i);
     overlay.hidden = false;
-    document.body.style.overflow = 'hidden';
+    if (!locked) {                    // keep the page still behind the dialog
+      locked = true;
+      document.body.style.paddingRight = `${window.innerWidth - document.documentElement.clientWidth}px`;
+      document.body.style.overflow = 'hidden';
+    }
     $('#pmodal-close').focus({ preventScroll: true });
   }
   function close() {
     if (overlay.hidden) return;
     overlay.hidden = true;
     document.body.style.overflow = '';
-    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+    document.body.style.paddingRight = '';
+    locked = false;
+    // After Back, the browser resets focus and scroll itself; put both back once it is done
+    const back = opener && opener !== document.body && document.contains(opener) ? opener : $('#ring-open');
+    const y = window.scrollY;
+    setTimeout(() => {
+      if (!overlay.hidden) return;
+      window.scrollTo({ top: y, behavior: 'instant' });
+      back.focus({ preventScroll: true });
+    }, 0);
   }
 
-  $('#pmodal-close').addEventListener('click', close);
-  $('#pmodal-next').addEventListener('click', () => { fill((current + 1) % TOTAL); $('#pmodal-close').focus({ preventScroll: true }); });
-  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  // Closing goes through history, so the button, Esc and the browser's Back all agree
+  function dismiss() {
+    if (overlay.hidden) return;
+    if (history.state && history.state.project) history.back();        // popstate closes it
+    else { history.replaceState(null, '', '#projects'); close(); }     // arrived by direct link
+  }
+
+  $('#pmodal-close').addEventListener('click', dismiss);
+  $('#pmodal-next').addEventListener('click', () => {
+    fill((current + 1) % TOTAL);
+    history.replaceState(history.state, '', `#project/${projects[current].slug}`); $('#pmodal-close').focus({ preventScroll: true }); });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
   document.addEventListener('keydown', (e) => {
     if (overlay.hidden) return;
-    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Escape') { e.preventDefault(); dismiss(); return; }
     if (e.key === 'Tab') {
       const focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog).filter((el) => el.offsetParent !== null);
       if (!focusables.length) return;
@@ -703,16 +770,36 @@ const modal = (function createModal() {
   return { open, close };
 })();
 
-function openProject(i, from) { modal.open(i, from); }
-
-// Any [data-open-project] link: bring the project to the front of the ring and open it
-$$('[data-open-project]').forEach((a) => a.addEventListener('click', (e) => {
+/* ── PROJECT LINKS: #project/<slug> opens that project ─── */
+const slugIndex = () => {
+  const m = /^#project\/([\w-]+)$/.exec(location.hash);
+  return m ? projects.findIndex((p) => p.slug === m[1]) : -1;
+};
+function openProject(i, from) {
+  history.pushState({ project: true }, '', `#project/${projects[i].slug}`);
+  modal.open(i, from);
+}
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#project/"]');
+  if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const i = projects.findIndex((p) => `#project/${p.slug}` === a.getAttribute('href'));
+  if (i < 0) return;
   e.preventDefault();
-  const i = +a.dataset.openProject;
-  setProjectView('ring');
-  ring.goTo(i);
   openProject(i, a);
-}));
+});
+window.addEventListener('popstate', () => {
+  const i = slugIndex();
+  if (i >= 0) modal.open(i); else modal.close();
+});
+// Arriving by direct link: show the section behind it, then the project
+if (location.hash.startsWith('#project/')) {
+  const i = slugIndex();
+  $('#projects').scrollIntoView({ behavior: 'instant' });
+  if (i >= 0) {
+    if (i < RING_TOTAL) ring.goTo(i);
+    modal.open(i, i < RING_TOTAL ? $('#ring-open') : $(`.early-card[href="#project/${projects[i].slug}"]`));
+  } else history.replaceState(null, '', '#projects');
+}
 
 /* ═══════════════════════════════════════════════════════════
    HERO — the pin-tumbler lock story ("how to build, and how to break")
@@ -734,7 +821,7 @@ $$('[data-open-project]').forEach((a) => a.addEventListener('click', (e) => {
     { at: 0, num: 'Fig. 01', title: 'Built.', sub: 'A five-pin tumbler lock, assembled.' },
     { at: 0.34, num: 'Fig. 02', title: 'Taken apart.', sub: 'Every part pulled out along its axis.' },
     { at: 0.8, num: 'Fig. 03', title: 'Picked.', sub: 'The key lifts each pin to the shear line.' },
-    { at: 1, num: 'Fig. 04', title: 'Bloom.', sub: 'How to build, and how to break.' },
+    { at: 1, num: 'Fig. 04', title: 'Bloom.', sub: 'Open, and in flower.' },
   ];
   const stepOf = (p) => (p < 0.17 ? 0 : p < 0.47 ? 1 : p < 0.83 ? 2 : 3);
   const UNLOCK_AT = 0.8;          // the shackle has popped

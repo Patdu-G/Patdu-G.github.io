@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found — Patrio Gabriel Patdu</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logos.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <!-- Root-relative paths: GitHub Pages serves this file at any missing address, however deep -->
+  <link rel="stylesheet" href="/style.css?v=12" />
+  <style>
+    body { margin: 0; }
+    .missing { min-height: 100svh; display: grid; grid-template-rows: auto 1fr; }
+    .missing-mast { display: flex; align-items: baseline; padding-top: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line-strong); }
+    .missing-mast a { font-family: var(--font-serif); font-size: 28px; line-height: 1.2; text-decoration: none; }
+    .missing-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: 32px; padding-top: 40px; padding-bottom: 40px; }
+    .missing h1 { font-size: clamp(3rem, 7.6vw, 7rem); line-height: 0.98; letter-spacing: -0.015em; margin: 0 0 24px; text-wrap: balance; }
+    .missing h1 em { color: var(--moss-deep); }
+    .missing p { font-size: 18px; line-height: 1.65; color: var(--ink-soft); max-width: 46ch; margin: 0 0 28px; }
+    .missing-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .missing-main img { display: block; width: 100%; max-width: 520px; height: auto; margin: 0 auto; }
+    @media (max-width: 767.98px) {
+      .missing-main { grid-template-columns: 1fr; align-content: center; gap: 8px; padding-top: 24px; }
+      .missing-main img { order: -1; width: min(64vw, 260px); margin: 0 0 8px -20px; }
+      .missing-actions .btn-pill { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="missing">
+    <header class="container-wide missing-mast"><a href="/">pgp.dev</a></header>
+    <main class="container-wide missing-main">
+      <div>
+        <h1>This page is missing from the <em>issue.</em></h1>
+        <p>The address may be mistyped, or the page has moved. Everything that did make it to print is one click away.</p>
+        <div class="missing-actions">
+          <a class="btn-pill" href="/#projects">See the projects</a>
+          <a class="btn-pill btn-pill-ghost" href="/">Back to the cover</a>
+        </div>
+      </div>
+      <img src="/static/lock-apart.webp" alt="" width="900" height="900" />
+    </main>
+  </div>
+</body>
+
+</html>
