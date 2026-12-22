@@ -1,364 +1,1186 @@
+/* ═══════════════════════════════════════════════════════════
+   Patrio Gabriel Patdu — Portfolio · Issue Nº 04
+   Vanilla JS, no build step. The hero pin-tumbler lock (Three.js) lives in
+   hero-lock.js and is only imported lazily (see "HERO" near the bottom).
+   ═══════════════════════════════════════════════════════════ */
 
-/* ── NAVBAR SCROLL ─────────────────────────────────────── */
-const navbar = document.getElementById('navbar');
+const reduceMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+const finePointerMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
+const mobileMQ = window.matchMedia('(max-width: 767.98px)');
+const prefersReduced = () => reduceMotionMQ.matches;
+
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const pad2 = (n) => String(n).padStart(2, '0');
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ── NAVBAR ────────────────────────────────────────────── */
+const navbar = $('#navbar');
 window.addEventListener('scroll', () => {
   navbar.classList.toggle('scrolled', window.scrollY > 40);
-});
+}, { passive: true });
+
+// Close the mobile menu after choosing a section
+$$('#mobile-menu a').forEach((a) => a.addEventListener('click', () => {
+  const menu = $('#mobile-menu');
+  if (window.bootstrap && menu.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(menu).hide();
+}));
 
 /* ── TYPED ROLE ────────────────────────────────────────── */
-const roles = [
-  'Aspiring Cybersecurity Specialist',
-  'Student Developer',
-  'Front-End Learner',
-  'Iskolar ng Bayan',
-];
-let ri = 0, ci = 0, deleting = false;
-const el = document.getElementById('typed-role');
-function type() {
-  const word = roles[ri];
-  if (!deleting) {
-    el.textContent = word.slice(0, ++ci);
-    if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
-  } else {
-    el.textContent = word.slice(0, --ci);
-    if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+(function typedRole() {
+  const el = $('#typed-role');
+  if (!el || prefersReduced()) return;
+  const roles = ['Security-minded developer', 'Aspiring cybersecurity specialist', 'Student developer', 'Iskolar ng Bayan'];
+  let ri = 0, ci = roles[0].length, deleting = true;
+  function tick() {
+    const word = roles[ri];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(tick, 2200); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; ri = (ri + 1) % roles.length; }
+    }
+    setTimeout(tick, deleting ? 45 : 85);
   }
-  setTimeout(type, deleting ? 50 : 90);
-}
-type();
+  setTimeout(tick, 2600);
+})();
 
 /* ── SCROLL REVEAL ─────────────────────────────────────── */
-const revealEls = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries) => {
+const revealIO = new IntersectionObserver((entries) => {
   entries.forEach((e, i) => {
     if (e.isIntersecting) {
       setTimeout(() => e.target.classList.add('visible'), i * 80);
-      io.unobserve(e.target);
+      revealIO.unobserve(e.target);
     }
   });
 }, { threshold: 0.1 });
-revealEls.forEach(el => io.observe(el));
+$$('.reveal').forEach((el) => revealIO.observe(el));
 
-/* ── SKILL RINGS ───────────────────────────────────────── */
-function animateRings(container) {
-  container.querySelectorAll('.skill-ring .fill').forEach(circle => {
-    const pct = parseFloat(circle.dataset.pct);
-    const circumference = 88;
-    const offset = circumference - (pct / 100) * circumference;
-    circle.style.strokeDashoffset = offset;
-  });
-}
+/* ── SKILLS: meters + filter ───────────────────────────── */
+(function skills() {
+  const grid = $('#skills-grid');
+  if (!grid) return;
+  new IntersectionObserver((entries, obs) => {
+    if (entries.some((e) => e.isIntersecting)) { grid.classList.add('filled'); obs.disconnect(); }
+  }, { threshold: 0.15 }).observe(grid);
 
-const ringIO = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      setTimeout(() => animateRings(entry.target), 200);
-      ringIO.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.2 });
-document.querySelectorAll('#skills-grid').forEach(el => ringIO.observe(el));
-
-/* ── SKILL FILTER ──────────────────────────────────────── */
-document.querySelectorAll('.skill-filter-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.skill-filter-btn').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const filter = btn.dataset.filter;
-    const cards = document.querySelectorAll('.skill-card');
-    cards.forEach((card, i) => {
-      const match = filter === 'all' || card.dataset.cat === filter;
-      card.classList.toggle('hidden', !match);
-      if (match) {
-        card.style.animationDelay = (i * 40) + 'ms';
-        card.classList.remove('animate-in');
-        void card.offsetWidth;
-        card.classList.add('animate-in');
-        setTimeout(() => animateRings(card), i * 40 + 200);
-      }
+  $$('.skill-filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      $$('.skill-filter-btn').forEach((b) => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      const filter = btn.dataset.filter;
+      $$('.skill-card', grid).forEach((card, i) => {
+        const match = filter === 'all' || card.dataset.cat === filter;
+        card.classList.toggle('hidden', !match);
+        if (match && !prefersReduced()) {
+          card.style.animationDelay = (i * 30) + 'ms';
+          card.classList.remove('animate-in');
+          void card.offsetWidth;
+          card.classList.add('animate-in');
+        }
+      });
     });
   });
-});
+})();
 
-/* ── CONTACT FORM ──────────────────────────────────────── */
-function handleFormSubmit(btn) {
-  btn.textContent = 'Message Sent ✓';
-  btn.style.background = '#8DA65C';
-  btn.style.color = '#26301B';
-  btn.style.cursor = 'default';
-  setTimeout(() => {
-    btn.textContent = 'Send Message →';
-    btn.style.background = '';
-    btn.style.color = '';
-    btn.style.cursor = '';
-  }, 3000);
-}
+/* ── CONTACT FORM (composes an email, nothing is stored) ── */
+(function contactForm() {
+  const form = $('#contact-form');
+  if (!form) return;
+  const note = $('#form-note');
+  const emailErr = $('#cf-email-err');
+  const msgErr = $('#cf-message-err');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const subject = form.subject.value.trim();
+    const message = form.message.value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    form.name.setAttribute('aria-invalid', String(!name));
+    form.email.setAttribute('aria-invalid', String(!emailOk));
+    form.message.setAttribute('aria-invalid', String(!message));
+    emailErr.textContent = emailOk ? '' : (email ? 'That email address looks incomplete.' : 'Add your email so I can write back.');
+    msgErr.textContent = message ? '' : 'Write a few words first.';
+
+    if (!name || !emailOk || !message) {
+      note.textContent = 'Please fill in your name, email and message.';
+      const firstBad = [form.name, form.email, form.message].find((f) => f.getAttribute('aria-invalid') === 'true');
+      if (firstBad) firstBad.focus();
+      return;
+    }
+    const body = `Dear Gab,\n\n${message}\n\nYours truly,\n${name}\n${email}`;
+    const href = 'mailto:patriogabrielpatdu@gmail.com'
+      + '?subject=' + encodeURIComponent(subject || `Letter from ${name}`)
+      + '&body=' + encodeURIComponent(body);
+    note.textContent = 'Your email app should open with the letter ready. If it doesn\'t, write to patriogabrielpatdu@gmail.com.';
+    window.location.href = href;
+  });
+})();
 
 /* ── PHOTO CARD DECK ───────────────────────────────────── */
-const photos = [
-  'static/img.jpg',
-  'static/img2.jpg',
-  'static/img3.jpg',
+(function photoDeck() {
+  const btn = $('#photo-card');
+  if (!btn) return;
+  const photos = ['static/img.webp', 'static/img2.webp', 'static/img3.webp'];
+  const inner = $('#flip-inner');
+  const front = $('#photo-front');
+  const back = $('#photo-back');
+  const counter = $('#photo-counter');
+  let current = 0;
+  let busy = false;
 
-];
-
-let currentPhoto = 0;
-let isFlipping = false;
-
-function cyclePhoto() {
-  if (isFlipping) return;
-  isFlipping = true;
-
-  const inner = document.getElementById('flip-inner');
-  const front = document.getElementById('photo-front');
-  const back = document.getElementById('photo-back');
-  const counter = document.getElementById('photo-counter');
-
-  const nextIndex = (currentPhoto + 1) % photos.length;
-
-
-  back.src = photos[nextIndex];
-
-
-  inner.classList.add('flipping');
-
-  setTimeout(() => {
-
-    front.src = photos[nextIndex];
-    inner.style.transition = 'none';
-    inner.classList.remove('flipping');
-
-
-    const afterNext = (nextIndex + 1) % photos.length;
-    back.src = photos[afterNext];
-
-
+  btn.addEventListener('click', () => {
+    if (busy) return;
+    const next = (current + 1) % photos.length;
+    const done = () => {
+      current = next;
+      counter.textContent = `${current + 1} / ${photos.length}`;
+      btn.setAttribute('aria-label', `Show next photo (${current + 1} of ${photos.length})`);
+    };
+    if (prefersReduced()) { front.src = photos[next]; done(); return; }
+    busy = true;
+    back.src = photos[next];
+    inner.classList.add('flipping');
     setTimeout(() => {
-      inner.style.transition = '';
-      isFlipping = false;
-    }, 50);
+      front.src = photos[next];
+      inner.style.transition = 'none';
+      inner.classList.remove('flipping');
+      back.src = photos[(next + 1) % photos.length];
+      setTimeout(() => { inner.style.transition = ''; busy = false; }, 50);
+      done();
+    }, 620);
+  });
+})();
 
-    currentPhoto = nextIndex;
-    counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
-  }, 620);
-}
+/* ═══════════════════════════════════════════════════════════
+   PROJECTS — data (Figma order)
+   ═══════════════════════════════════════════════════════════ */
+const BADGES = {
+  featured: { cls: 'badge-featured', label: '★ Featured' },
+  new:      { cls: 'badge-new',      label: 'New' },
+  updated:  { cls: 'badge-updated',  label: 'Updated' },
+  progress: { cls: 'badge-progress', label: 'In progress' },
+};
 
-
-const stackData = [
+const projects = [
   {
-    num: '01 / FEATURED',
-    title: 'Pagloat',
-    desc: 'A full cruise booking website built in PHP and MySQL on XAMPP. Features a custom dark design system, session-based auth, and dynamic content management.',
-    img: 'static/paglaot.jpg',
-    tags: ['PHP', 'MySQL', 'Bootstrap', 'XAMPP'],
-    link: '#'
+    title: 'Cofftail',
+    slug: 'cofftail',
+    featured: true,
+    badge: 'new',
+    tagline: 'A café site with a day/night switch',
+    desc: 'Website for a real café in Tanauan, Batangas: a Day/Night theme switch, live open/closed status, the full menu with live search and filters, loyalty sign-up, and booking inquiries sent straight to WhatsApp.',
+    modalDesc: 'Website for a real café in Tanauan, Batangas. Built so regulars can check if it is open right now, browse the whole menu, and book a table without leaving the page.',
+    features: ['Day/Night theme switch', 'Live open/closed status', 'Full menu with live search and filters', 'Loyalty sign-up', 'Booking inquiry via WhatsApp'],
+    tags: ['HTML', 'Bootstrap 5', 'JavaScript', 'Figma'],
+    coverTags: 'HTML · Bootstrap 5 · JS · Figma',
+    img: 'static/cofftail.webp',
+    phone: 'static/cofftail-mobile.webp',
+    fig: 'Day theme on desktop, home on a phone. Night mode flips the palette to espresso.',
+    repo: 'https://github.com/Patdu-G/Cofftail',
   },
   {
-    num: '02',
+    title: 'hardstuck.gg',
+    slug: 'hardstuck',
+    badge: 'new',
+    tagline: 'Every champion, every patch',
+    desc: 'A League of Legends champion browser: search any champion, filter the roster by role and difficulty, and open a champion to see abilities, base stats, every skin and Riot\'s tips. All data comes live from Riot\'s Data Dragon, so it updates with each patch.',
+    features: ['Search any champion from anywhere (press /)', 'Filter by role and difficulty with shareable URLs', 'Champion pages: abilities, base stats, skins and tips', 'Live data from Riot\'s Data Dragon, no API key needed'],
+    tags: ['JavaScript', 'REST API', 'CSS'],
+    coverTags: 'JavaScript · REST API · CSS',
+    img: 'static/hardstuck.webp',
+    fig: 'A from-scratch redesign of my midterm project.',
+    repoNote: 'Repo coming soon',
+  },
+  {
     title: 'Petals',
-    desc: 'A niche perfume e-commerce store selling designer and artisan scents. Built with a focus on elegant UI and smooth shopping experience.',
-    img: 'static/petals.jpg',
-    tags: ['HTML', 'CSS', 'JavaScript', 'PHP'],
-    link: '#'
+    slug: 'petals',
+    badge: 'updated',
+    tagline: 'Now on Flask + SQLite',
+    desc: 'A niche perfume store for designer and artisan scents, rebuilt from PHP to a Python Flask backend with a SQLite database and a Bootstrap 5 front end.',
+    features: ['Rebuilt on Flask with a SQLite database', 'Member sign-up and log-in', 'Designer and artisan fragrance catalogue', 'Bootstrap 5 front end'],
+    tags: ['Python', 'Flask', 'SQLite', 'Bootstrap 5'],
+    coverTags: 'Python · Flask · SQLite · BS5',
+    img: 'static/petals.webp',
+    fig: 'The members\' sign-up page.',
+    repo: 'https://github.com/Patdu-G/Petals',
   },
   {
-    num: '03',
+    title: 'Phish Classifier',
+    slug: 'phish-classifier',
+    badge: 'progress',
+    tagline: 'Catching link-text lies in .eml',
+    desc: 'A Python tool that reads a raw .eml email, flags links whose visible text does not match the real URL, spots urgency wording and spoofed senders, then asks a locally run LLM for a second opinion and returns a risk score.',
+    features: ['Parses raw .eml files', 'Flags link text / URL mismatches', 'Spots urgency wording and spoofed senders', 'Second opinion from a locally run LLM', 'Phishing verdict with a risk score'],
+    tags: ['Python', 'Local LLMs', 'Security'],
+    coverTags: 'Python · Local LLMs · Security',
+    img: 'static/phish-classifier.webp',
+    fig: 'A suspicious .eml, flagged: text/URL mismatch, urgency, spoofed sender.',
+    repo: 'https://github.com/Patdu-G/Email-Phishing-Classifier-with-AI-Integration',
+  },
+  {
+    title: 'Pagloat',
+    slug: 'pagloat',
+    featured: true,
+    badge: 'featured',
+    tagline: 'PHP cruise booking website',
+    desc: 'A full cruise booking website built in PHP and MySQL on XAMPP. Features a custom dark design system, session-based auth, and dynamic content management.',
+    features: ['Cruise listings and booking flow', 'Session-based log-in', 'Custom dark design system', 'Dynamic content from MySQL'],
+    tags: ['PHP', 'MySQL', 'Bootstrap', 'XAMPP'],
+    coverTags: 'PHP · MySQL · Bootstrap · XAMPP',
+    img: 'static/paglaot.webp',
+  },
+  {
     title: 'War on Drugs',
+    slug: 'war-on-drugs',
+    tagline: '2D shooter, political commentary',
     desc: 'A 2D shooter game built in Python as a political commentary piece. Explores serious social themes through the lens of interactive media.',
-    img: 'static/warpics.jpg',
     tags: ['Python', 'pygame'],
-    link: '#'
+    coverTags: 'Python · pygame',
+    img: 'static/warpics.webp',
   },
   {
-    num: '04 / FEATURED',
     title: 'survAIval',
+    slug: 'survaival',
+    featured: true,
+    badge: 'featured',
+    tagline: 'All-around barangay website',
     desc: 'An all-around barangay website where you can find announcements, report incidents, and a general tool for your barangay community.',
-    img: 'static/survive.png',
+    features: ['Barangay announcements', 'Incident reporting', 'Community tools in one place'],
     tags: ['Web App', 'Community', 'Announcements', 'Incident Reports'],
-    link: '#'
-  }
-  ,
+    coverTags: 'Web App · Community',
+    img: 'static/survive.webp',
+  },
   {
-    num: '05',
     title: 'Act 01 — Bento',
-    desc: 'YOUR DESCRIPTION HERE.',
-    img: 'static/act01.jpg',
+    slug: 'act-01',
+    placeholder: true,
+    tagline: '[Placeholder] Bento grid layout',
+    desc: '[Placeholder] Short description still to be written. A bento-grid class activity, live on GitHub Pages.',
     tags: ['HTML', 'CSS'],
-    link: 'https://patdu-g.github.io/Academics/Act_01_Bento/'
+    coverTags: 'HTML · CSS',
+    img: 'static/act01.webp',
+    live: 'https://patdu-g.github.io/Academics/Act_01_Bento/',
   },
   {
-    num: '06',
     title: 'Act 02',
-    desc: 'YOUR DESCRIPTION HERE.',
-    img: 'static/act02.jpg',
+    slug: 'act-02',
+    placeholder: true,
+    tagline: '[Placeholder] Class activity',
+    desc: '[Placeholder] Short description still to be written. A class activity, live on GitHub Pages.',
     tags: ['HTML', 'CSS'],
-    link: 'https://patdu-g.github.io/Academics/Act_02/'
+    coverTags: 'HTML · CSS',
+    img: 'static/act02.webp',
+    live: 'https://patdu-g.github.io/Academics/Act_02/',
   },
   {
-    num: '07',
     title: 'Midterms',
-    desc: 'YOUR DESCRIPTION HERE.',
-    img: 'static/midterms.jpg',
+    slug: 'midterms',
+    placeholder: true,
+    tagline: '[Placeholder] Midterm web project',
+    desc: '[Placeholder] Short description still to be written. The original midterm version of what became hardstuck.gg.',
     tags: ['HTML', 'CSS', 'JavaScript'],
-    link: 'https://patdu-g.github.io/Academics/midterms/'
-  }
+    coverTags: 'HTML · CSS · JavaScript',
+    img: 'static/midterms.webp',
+    live: 'https://patdu-g.github.io/Academics/midterms/',
+  },
 ];
+const TOTAL = projects.length;
 
-let stackIndex = 0;
+const badgeHTML = (key) => {
+  const b = BADGES[key];
+  return b ? `<span class="badge-pill ${b.cls}">${esc(b.label)}</span>` : '';
+};
+const numLabel = (i) => {
+  const p = projects[i];
+  return `Nº ${pad2(i + 1)}` + (p.featured && p.badge !== 'featured' ? ' · Featured' : '');
+};
+const coverHTML = (p, i, imgAttrs = 'loading="lazy"') => (
+  `<span class="cover-mast"><span class="cover-num">Nº ${pad2(i + 1)}</span>${badgeHTML(p.badge)}</span>` +
+  `<img class="cover-img" src="${p.img}" alt="" width="268" height="200" ${imgAttrs} />` +
+  `<span class="cover-title">${esc(p.title)}</span>` +
+  `<span class="cover-tagline">${esc(p.tagline)}</span>` +
+  `<span class="cover-foot"><span class="cover-tags">${esc(p.coverTags)}</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>`
+);
 
-
-function buildMarquee() {
-  const track = document.getElementById('marquee-track');
-  if (!track || track.dataset.built === '1') return;
-
-  const STAR = String.fromCharCode(9733);
-
-  const html = stackData.map((p, i) => {
-    const featured = /FEATURED/i.test(p.num)
-      ? '<span class="featured-badge">' + STAR + ' FEATURED</span>'
-      : '';
-    const tags = p.tags.map(t => '<span class="project-tag">' + t + '</span>').join('');
-    return (
-      '<div class="project-card" onclick="openStackDetail(' + i + ')">' +
-      '<div class="project-preview">' +
-      '<img src="' + p.img + '" alt="' + p.title + ' preview" class="project-img" />' +
-      '<div class="project-img-overlay"></div>' +
-      featured +
-      '</div>' +
-      '<div class="project-card-body">' +
-      '<div class="project-num">' + p.num + '</div>' +
-      '<div class="project-title">' + p.title + '</div>' +
-      '<p class="project-desc">' + p.desc + '</p>' +
-      '<div class="project-tags">' + tags + '</div>' +
-      '<a href="' + p.link + '" class="project-link">' +
-      '<i class="bi bi-arrow-right"></i> View Project' +
-      '</a>' +
-      '</div>' +
-      '</div>'
-    );
-  }).join('');
-
-
-  track.innerHTML = html + html;
-  track.dataset.built = '1';
-}
-
-function setProjectView(view) {
-  document.getElementById('projects-index-view').style.display = view === 'index' ? '' : 'none';
-  document.getElementById('projects-grid-view').style.display = view === 'grid' ? '' : 'none';
-  document.getElementById('projects-stack-view').style.display = view === 'stack' ? '' : 'none';
-  document.getElementById('btn-index').classList.toggle('active', view === 'index');
-  document.getElementById('btn-grid').classList.toggle('active', view === 'grid');
-  document.getElementById('btn-stack').classList.toggle('active', view === 'stack');
-  if (view === 'index') buildProjectIndex();
-  if (view === 'grid') buildMarquee();
-  if (view === 'stack') renderStack();
-}
-
-/* ── PROJECT INDEX (editorial table of contents) ───────── */
+/* ── INDEX VIEW ────────────────────────────────────────── */
 function buildProjectIndex() {
-  const list = document.getElementById('project-index');
+  const list = $('#project-index');
   if (!list || list.dataset.built === '1') return;
-  const preview = document.getElementById('index-preview');
-  const previewImg = preview ? preview.querySelector('img') : null;
+  const preview = $('#index-preview');
+  const previewImg = preview ? $('img', preview) : null;
 
-  list.innerHTML = stackData.map((p, i) => {
-    const num = p.num.split('/')[0].trim();
-    const featured = /FEATURED/i.test(p.num) ? '<span class="index-feat">&#9733; Featured</span>' : '';
-    return (
-      '<li>' +
-      '<button type="button" class="index-row" data-index="' + i + '" onclick="openStackDetail(' + i + ')">' +
-      '<span class="index-num">' + num + '</span>' +
-      '<span class="index-title">' + p.title + featured + '</span>' +
-      '<span class="index-tags">' + p.tags.join(' · ') + '</span>' +
-      '<span class="index-arrow"><i class="bi bi-arrow-right"></i></span>' +
-      '</button>' +
-      '</li>'
-    );
-  }).join('');
+  list.innerHTML = projects.map((p, i) => (
+    '<li>' +
+    `<button type="button" class="index-row" data-index="${i}">` +
+    `<span class="index-num">${pad2(i + 1)}</span>` +
+    `<span class="index-title"><span class="index-title-text">${esc(p.title)}</span>${badgeHTML(p.badge)}</span>` +
+    `<span class="index-tags">${esc(p.tags.join(' · '))}</span>` +
+    '<span class="index-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>' +
+    '</button></li>'
+  )).join('');
   list.dataset.built = '1';
 
-  if (!preview || !previewImg) return;
-  list.querySelectorAll('.index-row').forEach(row => {
+  $$('.index-row', list).forEach((row) => {
+    row.addEventListener('click', () => openProject(+row.dataset.index, row));
+    if (!preview || !previewImg) return;
     row.addEventListener('mouseenter', () => {
-      previewImg.src = stackData[row.dataset.index].img;
-      previewImg.alt = stackData[row.dataset.index].title + ' preview';
+      previewImg.src = projects[row.dataset.index].img;
       preview.classList.add('visible');
     });
     row.addEventListener('mouseleave', () => preview.classList.remove('visible'));
   });
-  list.addEventListener('mousemove', (e) => {
-    preview.style.left = (e.clientX + 170) + 'px';
-    preview.style.top = e.clientY + 'px';
-  });
-}
-
-
-document.addEventListener('DOMContentLoaded', () => { buildProjectIndex(); buildMarquee(); });
-if (document.readyState !== 'loading') { buildProjectIndex(); buildMarquee(); }
-
-function renderStack() {
-  const cards = document.querySelectorAll('.stack-card');
-  const total = cards.length;
-
-
-  cards.forEach((card, i) => {
-    const isActive = i === stackIndex;
-    card.style.opacity = isActive ? '1' : '0';
-    card.style.zIndex = isActive ? '10' : '0';
-    card.style.transform = 'translateY(0) scale(1)';
-  });
-
-
-  const prevIndex = (stackIndex - 1 + total) % total;
-  const nextIndex = (stackIndex + 1) % total;
-  const prev = stackData[prevIndex];
-  const next = stackData[nextIndex];
-
-  document.getElementById('peek-prev-img').src = prev.img;
-  document.getElementById('peek-prev-num').textContent = prev.num;
-  document.getElementById('peek-prev-title').textContent = prev.title;
-  document.getElementById('peek-prev-tags').innerHTML = prev.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
-
-  document.getElementById('peek-next-img').src = next.img;
-  document.getElementById('peek-next-num').textContent = next.num;
-  document.getElementById('peek-next-title').textContent = next.title;
-  document.getElementById('peek-next-tags').innerHTML = next.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
-}
-
-function stackNav(dir) {
-  const total = stackData.length;
-  stackIndex = (stackIndex + dir + total) % total;
-  closeStackDetail();
-  renderStack();
-}
-
-function openStackDetail(index) {
-  const d = stackData[index];
-  document.getElementById('detail-num').textContent = d.num;
-  document.getElementById('detail-title').textContent = d.title;
-  document.getElementById('detail-desc').textContent = d.desc;
-  document.getElementById('detail-img').src = d.img;
-  document.getElementById('detail-link').href = d.link;
-  const qrWrap = document.getElementById('detail-qr-wrap');
-  const qrImg = document.getElementById('detail-qr');
-  if (/^https?:\/\//i.test(d.link)) {
-    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=0&color=26301b&bgcolor=ffffff&data=' + encodeURIComponent(d.link);
-    qrWrap.style.display = '';
-  } else {
-    qrImg.removeAttribute('src');
-    qrWrap.style.display = 'none';
+  if (preview) {
+    list.addEventListener('mousemove', (e) => {
+      preview.style.left = (e.clientX + 170) + 'px';
+      preview.style.top = e.clientY + 'px';
+    });
   }
-  document.getElementById('detail-tags').innerHTML = d.tags.map(t => `<span class="project-tag">${t}</span>`).join('');
-  document.getElementById('stack-modal-overlay').classList.add('active');
-  document.body.style.overflow = 'hidden';
 }
 
-function closeStackDetail() {
-  document.getElementById('stack-modal-overlay').classList.remove('active');
-  document.body.style.overflow = '';
+/* ── MARQUEE VIEW ──────────────────────────────────────── */
+function buildMarquee() {
+  const track = $('#marquee-track');
+  if (!track || track.dataset.built === '1') return;
+  const set = (dup) => projects.map((p, i) => (
+    `<button type="button" class="cover-card" data-index="${i}"${dup ? ' tabindex="-1" aria-hidden="true"' : ''}>${coverHTML(p, i)}</button>`
+  )).join('');
+  track.innerHTML = set(false) + set(true);
+  track.dataset.built = '1';
+  $$('.cover-card', track).forEach((card) => card.addEventListener('click', () => openProject(+card.dataset.index, card)));
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeStackDetail();
-});
+/* ── VIEW TOGGLE ───────────────────────────────────────── */
+const views = { index: '#projects-index-view', grid: '#projects-grid-view', ring: '#projects-ring-view' };
+function setProjectView(view) {
+  Object.entries(views).forEach(([key, sel]) => { $(sel).hidden = key !== view; });
+  $$('.view-btn').forEach((b) => {
+    const on = b.dataset.view === view;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if (view === 'index') buildProjectIndex();
+  if (view === 'grid') buildMarquee();
+  if (view === 'ring') ring.layout();
+}
+$$('.view-btn').forEach((b) => b.addEventListener('click', () => setProjectView(b.dataset.view)));
+
+/* ═══════════════════════════════════════════════════════════
+   3D RING (CSS 3D transforms) — desktop ring, mobile coverflow
+   Spec: Figma "3D interaction specs"
+   ═══════════════════════════════════════════════════════════ */
+const ring = (function createRing() {
+  const stage = $('#ring-stage');
+  const ringEl = $('#ring');
+  const STEP = 360 / TOTAL;              // 36° per slot
+  let pos = 0;                            // continuous position, in slots
+  let active = 0;
+  let isFlow = mobileMQ.matches;
+  const wrap = (d) => ((d % TOTAL) + TOTAL + TOTAL / 2) % TOTAL - TOTAL / 2;   // -> [-5, 5)
+  const mod = (n) => ((Math.round(n) % TOTAL) + TOTAL) % TOTAL;
+
+  // Build the cards
+  ringEl.innerHTML = projects.map((p, i) => (
+    `<div class="ring-slot" style="--i:${i}">` +
+    `<button type="button" class="ring-face ring-card cover-card" data-index="${i}" tabindex="-1" aria-label="${esc(`${p.title}, project ${i + 1} of ${TOTAL}`)}">${coverHTML(p, i, i < 2 || i > TOTAL - 2 ? '' : 'loading="lazy"')}</button>` +
+    // Card backs are pure decoration: their text is CSS-generated so it stays out of the accessibility tree.
+    `<div class="ring-face ring-back" aria-hidden="true"><span class="ring-back-mono" data-t="pgp.dev_ · Issue Nº 04"></span>` +
+    `<span class="ring-back-mid"><span class="ring-back-num" data-t="Nº ${pad2(i + 1)}"></span><span class="ring-back-sub" data-t="turn the ring to read"></span></span>` +
+    `<span class="ring-back-mono" data-t="Things I’ve Built"></span></div>` +
+    '</div>'
+  )).join('');
+  const slots = $$('.ring-slot', ringEl);
+  const cards = $$('.ring-card', ringEl);
+
+  // Progress + dots
+  $('#ring-progress').innerHTML = projects.map(() => '<i></i>').join('');
+  $('#ring-dots').innerHTML = projects.map(() => '<i></i>').join('');
+  const segs = $$('#ring-progress i');
+  const dots = $$('#ring-dots i');
+
+  function render() {
+    if (isFlow) {
+      const stepPx = cards[0].offsetWidth * 0.62 || 155;
+      slots.forEach((slot, i) => {
+        const d = wrap(i - pos);
+        const ad = Math.abs(d);
+        slot.style.transform = `translateX(${d * stepPx}px) translateZ(${-ad * 140}px) rotateY(${-Math.max(-1, Math.min(1, d)) * 38}deg)`;
+        slot.style.opacity = ad > 2.2 ? '0' : '1';
+        slot.style.visibility = ad > 2.6 ? 'hidden' : '';
+        slot.style.zIndex = String(10 - Math.round(ad * 2));
+      });
+    } else {
+      ringEl.style.setProperty('--spin', `${-pos * STEP}deg`);
+      slots.forEach((slot) => { slot.style.transform = ''; slot.style.opacity = ''; slot.style.visibility = ''; slot.style.zIndex = ''; });
+    }
+    cards.forEach((card, i) => {
+      const ad = Math.abs(wrap(i - pos));
+      card.dataset.depth = ad <= 1 ? '0' : ad <= 2 ? '1' : '2';
+    });
+  }
+
+  function updatePanel() {
+    const p = projects[active];
+    $('#ring-num').textContent = numLabel(active);
+    $('#ring-badge').innerHTML = badgeHTML(p.badge);
+    $('#ring-title').textContent = p.title;
+    $('#ring-desc').textContent = p.desc;
+    $('#ring-tags').innerHTML = p.tags.map((t) => `<li>${esc(t)}</li>`).join('');
+    const repo = $('#ring-repo');
+    if (p.repo) {
+      repo.href = p.repo;
+      repo.removeAttribute('aria-disabled');
+      repo.classList.remove('is-disabled');
+      repo.innerHTML = 'GitHub repo <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+    } else if (p.live) {
+      repo.href = p.live;
+      repo.removeAttribute('aria-disabled');
+      repo.classList.remove('is-disabled');
+      repo.innerHTML = 'Live page <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+    } else {
+      repo.removeAttribute('href');
+      repo.setAttribute('aria-disabled', 'true');
+      repo.classList.add('is-disabled');
+      repo.textContent = p.repoNote || 'No public link yet';
+    }
+    $('#ring-current').textContent = pad2(active + 1);
+    $('#ring-mobile-count').textContent = `${pad2(active + 1)} / ${TOTAL} · swipe`;
+    segs.forEach((s, i) => s.classList.toggle('on', i === active));
+    dots.forEach((s, i) => s.classList.toggle('on', i === active));
+    cards.forEach((c, i) => {
+      const front = i === active;
+      c.classList.toggle('is-front', front);
+      c.tabIndex = front ? 0 : -1;
+      if (!front) resetTilt(c);
+    });
+  }
+
+  let liveTimer;
+  function announce() {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(() => {
+      $('#ring-live').textContent = `Project ${active + 1} of ${TOTAL}: ${projects[active].title}`;
+    }, 350);
+  }
+
+  function setPos(next, { animate = true } = {}) {
+    pos = next;
+    ringEl.classList.toggle('no-anim', !animate);
+    render();
+    const a = mod(pos);
+    if (a !== active) {
+      const focusInRing = ringEl.contains(document.activeElement);
+      active = a;
+      updatePanel();
+      if (focusInRing) cards[active].focus({ preventScroll: true });
+    }
+  }
+
+  function settle() {
+    setPos(Math.round(pos));
+    announce();
+  }
+
+  function goTo(index) {
+    const target = Math.round(pos + wrap(index - pos));
+    if (prefersReduced()) {
+      stage.classList.remove('is-fading');
+      void stage.offsetWidth;
+      stage.classList.add('is-fading');
+      setPos(target, { animate: false });
+    } else {
+      setPos(target);
+    }
+    announce();
+  }
+  const step = (dir) => goTo(mod(pos) + dir);
+
+  /* Buttons + keys */
+  $('#ring-prev').addEventListener('click', () => step(-1));
+  $('#ring-next').addEventListener('click', () => step(1));
+  $('#ring-open').addEventListener('click', (e) => openProject(active, e.currentTarget));
+  stage.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    else if (e.key === 'End') { e.preventDefault(); goTo(TOTAL - 1); }
+    else if (e.key === 'Enter' && e.target === stage) { e.preventDefault(); openProject(active, stage); }
+  });
+
+  /* Click: side card spins to the front, front card opens the detail */
+  let suppressClick = false;
+  stage.addEventListener('click', (e) => {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+  cards.forEach((card, i) => card.addEventListener('click', () => {
+    if (i === active) openProject(i, card);
+    else goTo(i);
+  }));
+
+  /* Drag (pointer events); 1px = 0.25° on the ring, one card width per slot on mobile */
+  let drag = null;
+  const pxPerSlot = () => (isFlow ? (cards[0].offsetWidth * 0.62 || 155) : STEP / 0.25);
+  stage.addEventListener('pointerdown', (e) => {
+    if (prefersReduced() || e.button !== 0) return;
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, pos0: pos, lastX: e.clientX, lastT: performance.now(), v: 0, moving: false };
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x0;
+    if (!drag.moving) {
+      if (Math.abs(dx) < 6) return;
+      if (Math.abs(e.clientY - drag.y0) > Math.abs(dx)) { drag = null; return; }   // vertical scroll wins
+      drag.moving = true;
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add('is-dragging');
+      cards.forEach(resetTilt);
+    }
+    const now = performance.now();
+    const dt = Math.max(1, now - drag.lastT);
+    drag.v = 0.8 * ((e.clientX - drag.lastX) / dt) + 0.2 * drag.v;
+    drag.lastX = e.clientX;
+    drag.lastT = now;
+    setPos(drag.pos0 - dx / pxPerSlot(), { animate: false });
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moving) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+      stage.classList.remove('is-dragging');
+      const momentum = -(drag.v * 180) / pxPerSlot();      // px/ms → slots
+      setPos(Math.round(pos + Math.max(-1.2, Math.min(1.2, momentum))));
+      announce();
+    }
+    drag = null;
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  /* Horizontal wheel / trackpad spins; vertical scroll is never hijacked */
+  let wheelTimer;
+  let wheelAcc = 0;
+  stage.addEventListener('wheel', (e) => {
+    const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!dx) return;
+    e.preventDefault();
+    if (prefersReduced()) {
+      wheelAcc += dx;
+      if (Math.abs(wheelAcc) > 60) { step(Math.sign(wheelAcc)); wheelAcc = 0; }
+      return;
+    }
+    setPos(pos + dx / pxPerSlot(), { animate: false });
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(settle, 140);
+  }, { passive: false });
+
+  /* Front-card hover tilt with glare (fine pointers only) */
+  function resetTilt(card) {
+    card.classList.remove('tilting');
+    card.style.removeProperty('--tilt');
+    card.style.removeProperty('--glare');
+  }
+  cards.forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      if (!card.classList.contains('is-front') || drag?.moving || isFlow || prefersReduced() || !finePointerMQ.matches) return;
+      const r = card.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+      const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      card.classList.add('tilting');
+      card.style.setProperty('--tilt', `translateZ(40px) rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`);
+      card.style.setProperty('--gx', `${((nx + 1) * 50).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${((ny + 1) * 50).toFixed(1)}%`);
+      card.style.setProperty('--glare', '1');
+    });
+    card.addEventListener('pointerleave', () => resetTilt(card));
+  });
+
+  function layout() {
+    isFlow = mobileMQ.matches;
+    stage.classList.toggle('is-flow', isFlow);
+    setPos(Math.round(pos), { animate: false });
+  }
+  mobileMQ.addEventListener('change', layout);
+  window.addEventListener('resize', () => { if (isFlow) render(); }, { passive: true });
+
+  layout();
+  updatePanel();
+  $('#ring-live').textContent = '';
+  return { layout, goTo, get active() { return active; } };
+})();
+
+/* ═══════════════════════════════════════════════════════════
+   PROJECT DETAIL MODAL (focus-trapped dialog)
+   ═══════════════════════════════════════════════════════════ */
+const modal = (function createModal() {
+  const overlay = $('#pmodal-overlay');
+  const dialog = $('#pmodal');
+  let opener = null;
+  let current = 0;
+
+  function fill(i) {
+    const p = projects[i];
+    current = i;
+    const hasPhone = !!p.phone;
+    dialog.classList.toggle('has-phone', hasPhone);
+    const img = $('#pmodal-img');
+    img.src = p.img;
+    img.alt = `${p.title}: screenshot${hasPhone ? ' on desktop' : ''}`;
+    const phone = $('#pmodal-phone');
+    phone.hidden = !hasPhone;
+    if (hasPhone) { phone.src = p.phone; phone.alt = `${p.title} on a phone`; } else { phone.removeAttribute('src'); phone.alt = ''; }
+    $('#pmodal-figtext').textContent = p.fig || p.tagline;
+
+    $('#pmodal-num').textContent = `Nº ${pad2(i + 1)} / ${TOTAL}` + (p.featured && p.badge !== 'featured' ? ' · Featured' : '');
+    $('#pmodal-badge').innerHTML = badgeHTML(p.badge);
+    $('#pmodal-title').textContent = p.title;
+    $('#pmodal-tagline').textContent = p.tagline;
+    $('#pmodal-desc').textContent = p.modalDesc || p.desc;
+    const feats = p.features || [];
+    $('#pmodal-features-wrap').hidden = !feats.length;
+    $('#pmodal-features').innerHTML = feats.map((f) => `<li>${esc(f)}</li>`).join('');
+    $('#pmodal-tags').innerHTML = p.tags.map((t) => `<li>${esc(t)}</li>`).join('');
+
+    const arrow = ' <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+    let actions = '';
+    if (p.live) actions += `<a class="btn-pill" href="${p.live}" target="_blank" rel="noopener">View project${arrow}</a>`;
+    if (p.repo) actions += `<a class="btn-pill ${p.live ? 'btn-pill-ghost' : ''}" href="${p.repo}" target="_blank" rel="noopener">${esc(p.repo.replace(/^https?:\/\//, ''))}${arrow}</a>`;
+    else if (p.repoNote) actions += `<span class="btn-pill is-disabled" aria-disabled="true">${esc(p.repoNote)}</span>`;
+    if (!p.live && !p.repo && !p.repoNote) actions += '<span class="btn-pill is-disabled" aria-disabled="true">Link coming soon</span>';
+    $('#pmodal-actions').innerHTML = actions;
+
+    const url = p.live || p.repo;
+    const qrWrap = $('#pmodal-qr-wrap');
+    const qr = $('#pmodal-qr');
+    qrWrap.hidden = !url;
+    if (url) {
+      qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&color=26301b&bgcolor=ffffff&data=' + encodeURIComponent(url);
+      qr.alt = `QR code linking to ${url.replace(/^https?:\/\//, '')}`;
+      $('#pmodal-qr-sub').textContent = `${p.slug} · ${p.live ? 'live demo' : 'GitHub repo'}`;
+    } else {
+      qr.removeAttribute('src');
+    }
+    const next = projects[(i + 1) % TOTAL];
+    $('#pmodal-next').innerHTML = `Next: ${esc(next.title)} <i class="bi bi-arrow-right" aria-hidden="true"></i>`;
+    $('#pmodal-next').setAttribute('aria-label', `Next project: ${next.title}`);
+    dialog.scrollTop = 0;
+  }
+
+  function open(i, from) {
+    opener = from || document.activeElement;
+    fill(i);
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    $('#pmodal-close').focus({ preventScroll: true });
+  }
+  function close() {
+    if (overlay.hidden) return;
+    overlay.hidden = true;
+    document.body.style.overflow = '';
+    if (opener && document.contains(opener)) opener.focus({ preventScroll: true });
+  }
+
+  $('#pmodal-close').addEventListener('click', close);
+  $('#pmodal-next').addEventListener('click', () => { fill((current + 1) % TOTAL); $('#pmodal-close').focus({ preventScroll: true }); });
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (overlay.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+    if (e.key === 'Tab') {
+      const focusables = $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', dialog).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  return { open, close };
+})();
+
+function openProject(i, from) { modal.open(i, from); }
+
+// Any [data-open-project] link: bring the project to the front of the ring and open it
+$$('[data-open-project]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  const i = +a.dataset.openProject;
+  setProjectView('ring');
+  ring.goTo(i);
+  openProject(i, a);
+}));
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — the pin-tumbler lock story ("how to build, and how to break")
+   One progress value (0..1) drives the captions, step buttons, static
+   stills and, once loaded, the Three.js scene in hero-lock.js.
+   - Pinned mode (≥768px wide, ≥600px tall, motion OK, WebGL): scroll scrubs it.
+   - Otherwise: the step buttons (and a tap on the lock) play each stage.
+   - Reduced motion / Save-Data / no WebGL: static stills, no pin, no 3D.
+   ═══════════════════════════════════════════════════════════ */
+(function heroStory() {
+  const root = document.documentElement;
+  const pin = $('#hero-pin');
+  const frame = $('#hero-frame');
+  const figure = $('#hero-object');
+  const stage = $('#hero-object-stage');
+  if (!pin || !frame || !figure || !stage) return;
+
+  const STEPS = [
+    { at: 0, num: 'Fig. 01', title: 'Built.', sub: 'A five-pin tumbler lock, assembled.' },
+    { at: 0.34, num: 'Fig. 02', title: 'Taken apart.', sub: 'Every part pulled out along its axis.' },
+    { at: 0.8, num: 'Fig. 03', title: 'Picked.', sub: 'The key lifts each pin to the shear line.' },
+    { at: 1, num: 'Fig. 04', title: 'Bloom.', sub: 'How to build, and how to break.' },
+  ];
+  const stepOf = (p) => (p < 0.17 ? 0 : p < 0.47 ? 1 : p < 0.83 ? 2 : 3);
+  const UNLOCK_AT = 0.8;          // the shackle has popped
+  const RELOCK_AT = 0.74;         // scrolling back past this locks it again
+  const STORY_SPAN = 0.85;        // share of the pin that plays the story; the rest holds the open cover
+  const story = { target: 0 };
+  const steps = $$('.lock-step');
+  const stills = $$('.hero-still', stage);
+  const numEl = $('#fig-num');
+  const titleEl = $('#fig-title');
+  const subEl = $('#fig-sub');
+  let current = -1;
+
+  const saveData = !!(navigator.connection && navigator.connection.saveData);
+  const hasWebGL = (() => {
+    try {
+      const c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl')));
+    } catch (_) { return false; }
+  })();
+  const forceStatic = /[?&]static\b/.test(location.search);   // QA: preview the fallback
+  const can3D = !prefersReduced() && !saveData && hasWebGL && !forceStatic;
+  if (can3D) root.classList.add('story-pin');
+  else figure.dataset.mode = 'static';
+  const pinMQ = window.matchMedia('(min-width: 768px) and (min-height: 600px) and (prefers-reduced-motion: no-preference)');
+  const pinned = () => root.classList.contains('story-pin') && pinMQ.matches;
+
+  // The sticky frame sits under the masthead; measure it (unscrolled height)
+  const navH = () => {
+    const h = navbar.offsetHeight + (navbar.classList.contains('scrolled') ? 12 : 0);
+    root.style.setProperty('--nav-h', h + 'px');
+    return h;
+  };
+  let NAV = navH();
+
+  /* The seal: only the lock shows until it is picked (or skipped); scrolling
+     back up through the story locks it again. A deep link starts open and only
+     becomes lockable once the cover has been passed ("armed"). */
+  const sealed = () => root.classList.contains('is-sealed');
+  let armed = sealed() || !location.hash || location.hash === '#hero';
+  // Without the pin there is no scroll range, so the page is held and swipes drive the lock
+  const syncSeal = () => root.classList.toggle('seal-hold', sealed() && !pinned());
+  function caption(i) {
+    const locked = i === 0 && sealed();
+    numEl.textContent = locked ? 'Locked' : STEPS[i].num;
+    titleEl.textContent = locked ? 'This issue is locked.' : STEPS[i].title;
+    subEl.textContent = locked ? `${finePointerMQ.matches ? 'Scroll' : 'Swipe up'} to pick it open.` : STEPS[i].sub;
+  }
+  let glide = null;
+  function setSeal(on) {
+    if (sealed() === on) return;
+    const hadFocus = !on && !!document.activeElement.closest('.seal-bar');
+    const a = stage.getBoundingClientRect();
+    if (glide) glide.cancel();
+    root.classList.toggle('is-sealed', on);
+    syncSeal();
+    if (current >= 0) caption(current);
+    const b = stage.getBoundingClientRect();
+    if (can3D && b.height && stage.animate) {   // glide between the centre and its place on the cover
+      const dx = a.left + a.width / 2 - (b.left + b.width / 2);
+      const dy = a.top + a.height / 2 - (b.top + b.height / 2);
+      glide = stage.animate(
+        [{ transform: `translate(${dx}px, ${dy}px) scale(${a.height / b.height})` }, { transform: 'none' }],
+        { duration: on ? 800 : 1100, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      );
+    }
+    if (hadFocus) $('#hero-name').focus({ preventScroll: true });
+  }
+  const unseal = () => setSeal(false);
+
+  function render(p) {
+    story.target = p;
+    frame.style.setProperty('--story', p.toFixed(3));
+    if (p >= UNLOCK_AT) { armed = true; unseal(); }
+    else if (p < RELOCK_AT && armed && root.classList.contains('story-pin')) setSeal(true);
+    const i = stepOf(p);
+    if (i === current) return;
+    current = i;
+    figure.dataset.stage = String(i);
+    caption(i);
+    steps.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+    stills.forEach((img, k) => img.classList.toggle('is-on', k === i));
+  }
+
+  // Pinned: progress from the scroll position inside the pin
+  const range = () => (pin.offsetHeight - frame.offsetHeight) * STORY_SPAN;
+  function fromScroll() {
+    if (!pinned()) return;
+    const rg = range();
+    if (rg <= 0) return;
+    render(clamp01((NAV - pin.getBoundingClientRect().top) / rg));
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; fromScroll(); });
+  }, { passive: true });
+  window.addEventListener('resize', () => { NAV = navH(); fromScroll(); });
+  pinMQ.addEventListener('change', () => { syncSeal(); render(pinned() ? story.target : STEPS[current < 0 ? 0 : current].at); fromScroll(); });
+
+  // Not pinned: tween between stages so the 3D has time to play
+  let tween = 0;
+  function tweenTo(p, done) {
+    cancelAnimationFrame(tween);
+    if (figure.dataset.mode !== '3d') { render(p); if (done) done(); return; }
+    const from = story.target;
+    const dur = 600 + Math.abs(p - from) * 2200;
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      const e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      render(from + (p - from) * e);
+      if (k < 1) tween = requestAnimationFrame(step);
+      else if (done) done();
+    };
+    tween = requestAnimationFrame(step);
+  }
+
+  function goTo(i) {
+    if (pinned()) {
+      const top = window.scrollY + pin.getBoundingClientRect().top - NAV + STEPS[i].at * range();
+      window.scrollTo({ top: Math.round(top) + (i === 0 ? 0 : 2), behavior: 'smooth' });
+    } else {
+      tweenTo(STEPS[i].at);
+    }
+  }
+  steps.forEach((b) => b.addEventListener('click', () => goTo(+b.dataset.step)));
+
+  const stopTween = () => cancelAnimationFrame(tween);
+
+  // Skip: straight to the open cover
+  function openNow() {
+    stopTween();
+    resetting = false;
+    if (pinned()) {
+      window.scrollTo({ top: Math.ceil(window.scrollY + pin.getBoundingClientRect().top - NAV + range()) + 2, behavior: 'instant' });
+      fromScroll();
+    } else {
+      unseal();
+      render(1);
+    }
+  }
+
+  /* No pin (phones, short windows): swipes and the wheel drive the lock while
+     it is sealed; pulling down at the top of the open cover locks it again. */
+  let resetting = false;
+  let settle = 0;
+  function nudge(d) {
+    if (resetting) return;
+    const was = sealed();
+    stopTween();
+    clearTimeout(settle);
+    render(clamp01(story.target + d));
+    if (was && !sealed()) tweenTo(1);                       // just opened: let the flower finish
+    else if (!was && sealed()) {                            // just locked: rewind to the start
+      resetting = true;
+      tweenTo(0, () => { resetting = false; });
+    } else if (!sealed() && story.target < 1) settle = setTimeout(() => tweenTo(1), 450);
+  }
+  const drives = (d) => can3D && root.classList.contains('story-pin') && !pinned()
+    && (sealed() || (d < 0 && window.scrollY <= 0));
+  window.addEventListener('wheel', (e) => { if (drives(e.deltaY)) nudge(e.deltaY / 1600); }, { passive: true });
+  let touchY = 0;
+  frame.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; }, { passive: true });
+  frame.addEventListener('touchmove', (e) => {
+    const y = e.touches[0].clientY;
+    const d = touchY - y;
+    touchY = y;
+    if (drives(d)) nudge(d / (window.innerHeight * (sealed() ? 1.5 : 1)));
+  }, { passive: true });
+  window.addEventListener('keydown', (e) => {
+    if (!sealed()) return;
+    if (e.key === 'Escape') openNow();
+    else if (!pinned() && (e.key === 'ArrowDown' || e.key === 'PageDown')) nudge(0.08);
+    else if (!pinned() && (e.key === 'ArrowUp' || e.key === 'PageUp')) nudge(-0.08);
+  });
+  $('#seal-skip').addEventListener('click', openNow);
+  $('.skip-link').addEventListener('click', () => { if (sealed()) openNow(); });
+  // Jumping or tabbing past the cover opens it (when pinned, the scroll does that)
+  const passCover = () => { if (sealed() && !pinned()) openNow(); };
+  window.addEventListener('hashchange', passCover);
+  document.addEventListener('focusin', (e) => { if (!frame.contains(e.target) && !e.target.closest('.skip-link')) passCover(); });
+
+  const next = () => { if (!can3D || figure.dataset.mode === 'static') goTo((current + 1) % STEPS.length); };
+  // Static stills: a click on the picture advances too
+  stage.addEventListener('click', (e) => { if (figure.dataset.mode !== '3d' && e.target.closest('.hero-still')) next(); });
+
+  if (!can3D) unseal();
+  window.__sealReady = true;
+  syncSeal();
+  if (pinned()) fromScroll(); else render(sealed() || !can3D ? 0 : 1);
+
+  if (!can3D) return;
+  let started = false;
+  const start = () => {
+    if (started) return;
+    started = true;
+    import('./hero-lock.js?v=7')
+      .then((m) => {
+        const api = m.mountLock({ figure, stage, labelLayer: $('#lock-labels'), story, onTap: next });
+        frame.classList.add('has-3d');
+        if (/[?&]lockdebug\b/.test(location.search)) window.__lock = api;
+      })
+      .catch((err) => {
+        root.classList.remove('story-pin');
+        figure.dataset.mode = 'static';
+        unseal();
+        syncSeal();
+        render(0);
+        console.warn('The 3D lock fell back to still images:', err && err.message);
+      });
+  };
+  const whenIdle = (fn) => ('requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 2000 }) : setTimeout(fn, 900));
+  const arm = () => whenIdle(() => {
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); start(); }
+    }, { rootMargin: '200px' });
+    io.observe(stage);
+  });
+  if (document.readyState === 'complete') arm();
+  else window.addEventListener('load', arm, { once: true });
+})();
+
+/* ── ON THE DESK: live local time in Manila ────────────── */
+(function deskClock() {
+  const el = $('#now-clock');
+  if (!el) return;
+  const zoneEl = $('#now-zone');
+  let fmt;
+  try {
+    fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Manila', weekday: 'short', hour: 'numeric', minute: '2-digit' });
+  } catch (_) { return; }
+  // Manila is UTC+8 all year (no daylight saving)
+  const viewerOffset = -new Date().getTimezoneOffset() / 60;
+  const diff = 8 - viewerOffset;
+  if (zoneEl) {
+    const rel = diff === 0 ? 'same time as you'
+      : `${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'hour' : 'hours'} ${diff > 0 ? 'ahead of' : 'behind'} you`;
+    zoneEl.textContent = `Asia/Manila · UTC+8 · ${rel}`;
+  }
+  const tick = () => {
+    const now = new Date();
+    el.textContent = fmt.format(now).replace(',', ' ·');
+    el.dateTime = new Date(now.getTime() + 8 * 3600e3).toISOString().slice(0, 16) + '+08:00';
+    setTimeout(tick, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
+  };
+  tick();
+})();
+
+/* ── THE WIRE: live public activity from the GitHub REST API ──
+   Unauthenticated (60 req/hour per visitor IP, search 10/min), so the
+   result is cached in localStorage for 30 minutes. All API text is set
+   with textContent, never as HTML. */
+(function theWire() {
+  const card = $('#wire');
+  if (!card) return;
+  const USER = 'Patdu-G';
+  const CACHE_KEY = 'pgp-wire-v1';
+  const TTL = 30 * 60 * 1000;
+  const list = $('#wire-list');
+  const note = $('#wire-note');
+  const statEl = (k) => $(`[data-stat="${k}"]`, card);
+  const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto' });
+  const PROFILE = `https://github.com/${USER}`;
+
+  function ago(date) {
+    const s = (new Date(date).getTime() - Date.now()) / 1000;
+    const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+    for (const [u, sec] of units) if (Math.abs(s) >= sec) return rtf.format(Math.round(s / sec), u);
+    return 'just now';
+  }
+  const safeUrl = (u) => (typeof u === 'string' && u.startsWith('https://github.com/') ? u : PROFILE);
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+
+  async function api(path) {
+    const ctrl = 'AbortController' in window ? new AbortController() : null;
+    const timer = ctrl && setTimeout(() => ctrl.abort(), 9000);
+    try {
+      const r = await fetch('https://api.github.com' + path, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+      if (!r.ok) {
+        const err = new Error('GitHub responded ' + r.status);
+        err.status = r.status;
+        err.reset = Number(r.headers.get('x-ratelimit-reset')) || 0;
+        err.limited = r.status === 429 || (r.status === 403 && r.headers.get('x-ratelimit-remaining') === '0');
+        throw err;
+      }
+      return await r.json();
+    } finally { if (timer) clearTimeout(timer); }
+  }
+
+  async function fetchAll() {
+    const since = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+    const q = (s) => encodeURIComponent(s);
+    const [user, events, commits, month] = await Promise.allSettled([
+      api(`/users/${USER}`),
+      api(`/users/${USER}/events/public?per_page=40`),
+      api(`/search/commits?q=${q(`author:${USER}`)}&sort=author-date&order=desc&per_page=8`),
+      api(`/search/commits?q=${q(`author:${USER} author-date:>=${since}`)}&per_page=1`),
+    ]);
+    const ok = (r) => r.status === 'fulfilled';
+    const items = [];
+    const shas = new Set();
+    if (ok(commits) && Array.isArray(commits.value.items)) {
+      commits.value.items.forEach((c) => {
+        shas.add(c.sha);
+        items.push({
+          kind: 'Commit',
+          msg: String((c.commit && c.commit.message) || '').split('\n')[0].slice(0, 160),
+          repo: c.repository ? c.repository.name : '',
+          sha: String(c.sha || '').slice(0, 7),
+          url: c.html_url,
+          date: (c.commit && c.commit.author && c.commit.author.date) || '',
+        });
+      });
+    }
+    let lastPush = null;
+    if (ok(events) && Array.isArray(events.value)) {
+      events.value.forEach((e) => {
+        const repo = e.repo ? String(e.repo.name).split('/').pop() : '';
+        const p = e.payload || {};
+        if (e.type === 'PushEvent') {
+          if (!lastPush || e.created_at > lastPush.date) lastPush = { date: e.created_at, repo };
+          if (p.head && !shas.has(p.head)) {
+            items.push({ kind: 'Push', msg: `Pushed to ${String(p.ref || 'main').replace('refs/heads/', '')}`, repo, sha: String(p.head).slice(0, 7), url: `https://github.com/${e.repo.name}/commit/${p.head}`, date: e.created_at });
+          }
+        } else if (e.type === 'CreateEvent' && (p.ref_type === 'repository' || p.ref === p.master_branch)) {
+          items.push({ kind: 'New repo', msg: p.description ? String(p.description).slice(0, 160) : `Started ${repo}`, repo, sha: '', url: `https://github.com/${e.repo.name}`, date: e.created_at });
+        } else if (e.type === 'PublicEvent') {
+          items.push({ kind: 'Published', msg: `Made ${repo} public`, repo, sha: '', url: `https://github.com/${e.repo.name}`, date: e.created_at });
+        }
+      });
+    }
+    items.sort((a, b) => (a.date < b.date ? 1 : -1));
+    // Most recent activity: newest of commit dates and push events
+    let last = items.length ? { date: items[0].date, repo: items[0].repo } : null;
+    if (lastPush && (!last || lastPush.date > last.date)) last = lastPush;
+    const data = {
+      repos: ok(user) ? user.value.public_repos : null,
+      month: ok(month) ? month.value.total_count : null,
+      items: items.slice(0, 5),
+      last,
+    };
+    const failures = [user, events, commits, month].filter((r) => !ok(r)).map((r) => r.reason);
+    return { data, failures };
+  }
+
+  function renderStats(data) {
+    const set = (k, value, sub) => {
+      const dd = statEl(k);
+      dd.replaceChildren();
+      dd.classList.toggle('is-text', k === 'last');
+      dd.append(document.createTextNode(value == null ? '—' : String(value)));
+      if (sub) dd.append(el('span', 'wire-stat-sub', sub));
+    };
+    set('repos', data.repos);
+    set('month', data.month);
+    if (data.last && data.last.date) set('last', ago(data.last.date), data.last.repo);
+    else set('last', null);
+  }
+
+  function renderItems(items) {
+    const frag = document.createDocumentFragment();
+    items.forEach((it) => {
+      const li = el('li');
+      const a = el('a', 'wire-item');
+      a.href = safeUrl(it.url);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      const text = el('span', 'wire-text');
+      text.append(el('span', 'wire-msg', it.msg || 'Updated'));
+      const meta = el('span', 'wire-meta');
+      meta.append(document.createTextNode(it.repo || USER));
+      if (it.sha) { meta.append(el('span', 'sep', '·')); meta.append(document.createTextNode(it.sha)); }
+      if (it.date) {
+        meta.append(el('span', 'sep', '·'));
+        const t = el('time', '', ago(it.date));
+        t.dateTime = it.date;
+        meta.append(t);
+      }
+      text.append(meta);
+      const arrow = el('i', 'bi bi-arrow-up-right wire-arrow');
+      arrow.setAttribute('aria-hidden', 'true');
+      a.append(el('span', 'wire-kind', it.kind), text, arrow);
+      li.append(a);
+      frag.append(li);
+    });
+    list.replaceChildren(frag);
+  }
+
+  function renderEmpty(err) {
+    const li = el('li', 'wire-empty');
+    const until = err && err.limited && err.reset
+      ? new Date(err.reset * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : '';
+    li.append(el('p', '', 'The wire is quiet for a moment.'));
+    li.append(el('small', '', err && err.limited
+      ? `GitHub's public API limit was reached for this connection${until ? `; it resets at ${until}` : ''}. The full history is on GitHub.`
+      : 'GitHub could not be reached just now. The full history is on GitHub.'));
+    list.replaceChildren(li);
+    ['repos', 'month', 'last'].forEach((k) => { const dd = statEl(k); dd.classList.remove('is-text'); dd.textContent = '—'; });
+  }
+
+  function render(data, savedAt, stale) {
+    renderStats(data);
+    if (data.items.length) renderItems(data.items);
+    else renderEmpty(null);
+    note.textContent = stale ? `Saved copy from ${ago(savedAt)} · GitHub is resting` : `Updated ${ago(savedAt)}`;
+    card.setAttribute('aria-busy', 'false');
+  }
+
+  const readCache = () => { try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); } catch (_) { return null; } };
+  const writeCache = (data) => { try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), data })); } catch (_) { /* private mode */ } };
+
+  async function load(force) {
+    const cached = readCache();
+    if (!force && cached && Date.now() - cached.t < TTL) { render(cached.data, cached.t, false); return; }
+    card.setAttribute('aria-busy', 'true');
+    note.textContent = 'Loading from GitHub…';
+    try {
+      const { data, failures } = await fetchAll();
+      const usable = data.items.length || data.repos != null;
+      if (usable) {
+        writeCache(data);
+        render(data, Date.now(), false);
+        if (failures.length) note.textContent += ' · partial (GitHub limit)';
+        return;
+      }
+      throw failures[0] || new Error('No data');
+    } catch (err) {
+      if (cached && cached.data) render(cached.data, cached.t, true);
+      else { renderEmpty(err); note.textContent = 'No saved copy yet'; card.setAttribute('aria-busy', 'false'); }
+    }
+  }
+
+  // Fetch only when the card is about to be seen (saves the visitor's API quota)
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(false); }
+  }, { rootMargin: '400px' });
+  io.observe(card);
+  window.pgpWire = { reload: () => load(true) };
+})();
