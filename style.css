@@ -1466,10 +1466,12 @@ section { padding: clamp(80px, 8.9vw, 128px) 0; }
 .pmodal-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .pmodal-qr { display: flex; align-items: center; gap: 14px; }
 .pmodal-qr[hidden] { display: none; }
-.pmodal-qr img { width: 64px; height: 64px; padding: 4px; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.pmodal-qr img { flex: none; width: 116px; height: 116px; border-radius: var(--radius-sm); background: #fff; box-shadow: var(--shadow-card); }
+.has-phone .pmodal-qr { max-width: 62%; }
+@media (max-width: 767.98px) { .pmodal-qr { display: none; } }   /* already on a phone: the live site button does this */
 .pmodal-qr div { display: flex; flex-direction: column; gap: 2px; }
-.pmodal-qr-title { font-size: 14px; line-height: 1.55; }
-.pmodal-qr-sub { font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+.pmodal-qr-title { font-size: 16px; line-height: 1.35; font-weight: 500; color: var(--ink); }
+.pmodal-qr-sub { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); }
 .pmodal-next {
   margin-left: auto;
   border: 0;

@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Patrio Gabriel Patdu — Web developer with a security focus</title>
-  <meta name="description" content="Portfolio of Patrio Gabriel Patdu, a web developer with a security focus from the Philippines. See Phish Classifier, Cofftail, Petals, hardstuck.gg and more." />
+  <meta name="description" content="Portfolio of Patrio Gabriel Patdu, a web developer with a security focus from the Philippines. See Phish Classifier, Life Companion, Cofftail, hardstuck.gg and more." />
   <link rel="canonical" href="https://patdu-g.github.io/" />
 
   <!-- Link preview (LinkedIn, Messenger, Facebook, X) -->
@@ -35,7 +35,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
     integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
 
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=16" />
 
   <!-- Sealed cover: hide the intro before first paint. script.js opens it when the lock is
        picked or skipped; if script.js never runs, the timeout opens it anyway. -->
@@ -187,11 +187,11 @@
           <dl class="now-list">
             <div class="now-row">
               <dt>Building</dt>
-              <dd>hardstuck.gg v2<span class="now-sub">the League champion browser, round two</span></dd>
+              <dd><a href="#project/life-companion">Life Companion</a><span class="now-sub">my family's planner; search is next</span></dd>
             </div>
             <div class="now-row">
-              <dt>Also</dt>
-              <dd>This issue's 3D lock<span class="now-sub">Three.js, scrubbed by scroll</span></dd>
+              <dt>Just out</dt>
+              <dd><a href="#project/hardstuck">hardstuck.gg</a><span class="now-sub">rebuilt, now with 3D champions</span></dd>
             </div>
             <div class="now-row">
               <dt>Status</dt>
@@ -329,7 +329,7 @@
         <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">PHP</h3><p class="skill-use"><a href="#project/pagloat">Pagloat</a></p></li>
         <li class="skill-card" data-cat="back"><span class="skill-cat">Back end</span><h3 class="skill-name">C++</h3><p class="skill-use">No public project yet</p></li>
         <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">JavaScript</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a>, <a href="#project/vinyl-player">Vinyl Player</a>, <a href="#project/hardstuck">hardstuck.gg</a>, <a href="#project/act-02">Act 02</a></p></li>
-        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">Bootstrap 5</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a>, <a href="#project/petals">Petals</a>, <a href="#project/act-02">Act 02</a></p></li>
+        <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">Bootstrap 5</h3><p class="skill-use"><a href="#project/cofftail">Cofftail</a>, <a href="#project/petals">Petals</a>, <a href="#project/hardstuck">hardstuck.gg</a>, <a href="#project/act-02">Act 02</a></p></li>
         <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">REST APIs</h3><p class="skill-use"><a href="#project/vinyl-player">Vinyl Player</a>, <a href="#project/hardstuck">hardstuck.gg</a>, <a href="#project/midterms">Midterms</a></p></li>
         <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">HTML and CSS</h3><p class="skill-use">Every site here</p></li>
         <li class="skill-card" data-cat="web"><span class="skill-cat">Front end</span><h3 class="skill-name">Three.js</h3><p class="skill-use">The lock on this cover</p></li>
@@ -432,6 +432,13 @@
             <span class="fig-label">Plate</span>
             <span class="pmodal-figtext" id="pmodal-figtext"></span>
           </div>
+          <div class="pmodal-qr" id="pmodal-qr-wrap" hidden>
+            <img id="pmodal-qr" src="data:," alt="" width="116" height="116" />
+            <div>
+              <span class="pmodal-qr-title" id="pmodal-qr-title"></span>
+              <span class="pmodal-qr-sub" id="pmodal-qr-sub"></span>
+            </div>
+          </div>
         </div>
         <div class="pmodal-body">
           <div class="pmodal-top">
@@ -458,13 +465,6 @@
           <div class="pmodal-actions" id="pmodal-actions"></div>
           <div class="pmodal-rule"></div>
           <div class="pmodal-foot">
-            <div class="pmodal-qr" id="pmodal-qr-wrap" hidden>
-              <img id="pmodal-qr" src="data:," alt="" width="64" height="64" />
-              <div>
-                <span class="pmodal-qr-title">Scan to open on your phone</span>
-                <span class="pmodal-qr-sub" id="pmodal-qr-sub"></span>
-              </div>
-            </div>
             <button type="button" class="pmodal-next" id="pmodal-next" aria-label="Next project">Next</button>
           </div>
         </div>
@@ -594,7 +594,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=15"></script>
 </body>
 
 </html>

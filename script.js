@@ -170,20 +170,20 @@ const projects = [
     title: 'Life Companion',
     slug: 'life-companion',
     featured: true,
-    badge: 'new',
-    tagline: 'A private daily planner that works offline',
-    desc: 'Schedule, tasks, calendar, journal, goals and school in one calm app, made for my family. It installs on phones and computers, works without internet, and keeps each person\'s devices in sync.',
-    features: ['Installs on Android, iPhone and desktop', 'Works offline and syncs when back online', 'Each account can reach only its own entries', 'Two themes, each in light and dark'],
+    badge: 'updated',
+    tagline: 'Your day, drawn as a road',
+    desc: 'A private planner I made for my family: tasks, calendar, school, journal, goals, money and shared home lists in one app. Today is drawn as a winding road, with the sun at the current time. It installs on phones and computers, works without internet, and keeps each person\'s devices in sync.',
+    features: ['The whole day as a road, with plans, tasks and bills in order', 'Shared chores, groceries and household bills for the family', 'Private spending, limits, savings and bills', 'Reminders that arrive even when the app is closed', 'Works offline and syncs when back online', 'A colorful and a quiet theme, each in light and dark'],
     tags: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Figma'],
     coverTags: 'React · TypeScript · Supabase',
     img: 'static/life-companion.webp',
     phone: 'static/life-companion-mobile.webp',
-    fig: 'Today on desktop, the journal on a phone. All entries shown are made up.',
+    fig: 'Today as a road on desktop, the month as hills of mood on a phone. All entries shown are made up.',
     repo: 'https://github.com/Patdu-G/life-companion',
     skills: ['Security', 'React'],
     study: {
       problem: 'My family needed one place for the day that is simple enough for people who are not into tech, still works with no signal, and keeps a journal private.',
-      built: 'An app that saves every entry on the device first, then syncs it. Database rules let each account reach only its own rows, and tests run the sync between simulated devices against a real local Postgres database.',
+      built: 'An app that saves every entry on the device first, then syncs it. Database rules let each account reach only its own rows, and family members share only what is in Home. Tests try to get around those rules, and run the sync between simulated devices against a real local Postgres database.',
       learned: 'Syncing is mostly about disagreements. “Newest wins” is fine for a task, but in a journal it would throw away someone’s writing. So when the same day is written on two devices, the app keeps both.',
     },
   },
@@ -249,15 +249,22 @@ const projects = [
     title: 'hardstuck.gg',
     slug: 'hardstuck',
     badge: 'new',
-    tagline: 'Every champion, every patch',
-    desc: 'A League of Legends champion browser: search any champion, filter the roster by role and difficulty, and open a champion to see abilities, base stats, every skin and Riot\'s tips. All data comes live from Riot\'s Data Dragon, so it updates with each patch.',
-    features: ['Search any champion from anywhere (press /)', 'Filter by role and difficulty with shareable URLs', 'Champion pages: abilities, base stats, skins and tips', 'Live data from Riot\'s Data Dragon, no API key needed'],
-    tags: ['JavaScript', 'REST API', 'CSS'],
-    coverTags: 'JavaScript · REST API · CSS',
+    tagline: 'Know who you\'re up against',
+    desc: 'Look up a League of Legends enemy before the game loads. Search a name, or start from a role, and see their abilities, cooldowns and counter tips beside the full splash art. Every skin has a 3D model option. All data comes live from Riot\'s Data Dragon, so it follows each patch.',
+    features: ['Search that knows nicknames like “mf” and “j4”', 'Filter by role and difficulty, with links you can share', 'Abilities, cooldowns and counter tips on one screen', 'Skins as full splash art or a 3D model (by Khada)', 'Live data from Riot\'s Data Dragon, no API key needed'],
+    tags: ['JavaScript', 'REST API', 'Bootstrap 5', 'CSS'],
+    coverTags: 'JavaScript · REST API · Bootstrap 5',
     img: 'static/hardstuck.webp',
-    fig: 'A from-scratch redesign of my midterm project.',
-    repoNote: 'Repo coming soon',
-    skills: ['JavaScript'],
+    phone: 'static/hardstuck-mobile.webp',
+    fig: 'The front page on desktop, a champion on a phone. Champion art belongs to Riot Games, which does not endorse this project.',
+    repo: 'https://github.com/Patdu-G/hardstuck.gg',
+    live: 'https://patdu-g.github.io/hardstuck.gg/',
+    skills: ['JavaScript', 'Bootstrap'],
+    study: {
+      problem: 'Before a match loads, there are only seconds to find out what an enemy champion does. My midterm version could show it, but it was built for browsing, not for speed.',
+      built: 'A from-scratch rebuild with search and six role cards up front. Each champion page fits the abilities, counter tips and full splash art on one screen. For champions without tips from Riot, it shows every ability cooldown instead.',
+      learned: 'A design can pass every check and still be wrong on a real screen. My first version cropped the art to a strip on a wide window, and its giant champion name was secretly the search box. I reworked both, and now I check at the window size I really use.',
+    },
   },
   {
     title: 'Pagloat',
@@ -741,9 +748,10 @@ const modal = (function createModal() {
     const qr = $('#pmodal-qr');
     qrWrap.hidden = !url;
     if (url) {
-      qr.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&color=26301b&bgcolor=ffffff&data=' + encodeURIComponent(url);
+      qr.src = `static/qr/${p.slug}.svg`;   // one file per project: make a new one if its link changes
       qr.alt = `QR code linking to ${url.replace(/^https?:\/\//, '')}`;
-      $('#pmodal-qr-sub').textContent = `${p.slug} · ${p.live ? 'live demo' : 'GitHub repo'}`;
+      $('#pmodal-qr-title').textContent = p.live ? 'Scan to try it on your phone' : 'Scan to see the code';
+      $('#pmodal-qr-sub').textContent = p.live ? 'Live site' : 'GitHub repo';
     } else {
       qr.removeAttribute('src');
     }
