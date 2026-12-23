@@ -167,6 +167,27 @@ const projects = [
     featured: true,
   },
   {
+    title: 'Life Companion',
+    slug: 'life-companion',
+    featured: true,
+    badge: 'new',
+    tagline: 'A private daily planner that works offline',
+    desc: 'Schedule, tasks, calendar, journal, goals and school in one calm app, made for my family. It installs on phones and computers, works without internet, and keeps each person\'s devices in sync.',
+    features: ['Installs on Android, iPhone and desktop', 'Works offline and syncs when back online', 'Each account can reach only its own entries', 'Two themes, each in light and dark'],
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Figma'],
+    coverTags: 'React · TypeScript · Supabase',
+    img: 'static/life-companion.webp',
+    phone: 'static/life-companion-mobile.webp',
+    fig: 'Today on desktop, the journal on a phone. All entries shown are made up.',
+    repo: 'https://github.com/Patdu-G/life-companion',
+    skills: ['Security', 'React'],
+    study: {
+      problem: 'My family needed one place for the day that is simple enough for people who are not into tech, still works with no signal, and keeps a journal private.',
+      built: 'An app that saves every entry on the device first, then syncs it. Database rules let each account reach only its own rows, and tests run the sync between simulated devices against a real local Postgres database.',
+      learned: 'Syncing is mostly about disagreements. “Newest wins” is fine for a task, but in a journal it would throw away someone’s writing. So when the same day is written on two devices, the app keeps both.',
+    },
+  },
+  {
     title: 'Cofftail',
     slug: 'cofftail',
     featured: true,
@@ -207,6 +228,22 @@ const projects = [
       built: 'A Flask rebuild of my PHP perfume shop, with hashed passwords, search by scent note, product pages, a bag and a demo checkout. Products live in SQLite.',
       learned: 'Never trust the browser with the numbers. The price is worked out on the server, and stock is checked twice: when an item goes in the bag, and again when the order is placed.',
     },
+  },
+  {
+    title: 'Vinyl Player',
+    slug: 'vinyl-player',
+    badge: 'new',
+    tagline: 'Spotify, on a record player',
+    desc: 'A full-screen record player for a spare monitor or tablet that shows what is playing on Spotify. The record spins, the needle follows the song, and the room light changes with the time of day. Without an account, it plays a silent demo with made-up songs.',
+    features: ['Shows the current song and what is up next', 'Needle position follows the song\'s progress', 'Colours taken from the album cover', 'Morning, afternoon, evening and night lighting', 'Spotify log-in with no client secret (PKCE)'],
+    tags: ['JavaScript', 'Spotify API', 'Bootstrap 5', 'CSS'],
+    coverTags: 'JavaScript · Spotify API · CSS',
+    img: 'static/vinyl-player.webp',
+    phone: 'static/vinyl-player-mobile.webp',
+    fig: 'Morning light on desktop, evening on a phone. The songs and covers are invented.',
+    repo: 'https://github.com/Patdu-G/Vinyl-Player',
+    skills: ['JavaScript', 'Bootstrap'],
+    live: 'https://patdu-g.github.io/Vinyl-Player/',
   },
   {
     title: 'hardstuck.gg',
@@ -300,7 +337,7 @@ const projects = [
 ];
 const TOTAL = projects.length;
 const RING_TOTAL = projects.filter((p) => !p.early).length;
-const FILTERS = ['Security', 'Python', 'Flask', 'PHP', 'JavaScript', 'Bootstrap'];
+const FILTERS = ['Security', 'Python', 'Flask', 'PHP', 'JavaScript', 'React', 'Bootstrap'];
 
 const badgeHTML = (key) => {
   const b = BADGES[key];

@@ -1391,6 +1391,7 @@ section { padding: clamp(80px, 8.9vw, 128px) 0; }
   .pmodal-media { position: sticky; top: 0; align-self: start; height: 100%; max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); }
 }
 .pmodal-devices { position: relative; }
+.pmodal-devices img { height: auto; }   /* or the height attribute beats aspect-ratio */
 .pmodal-desktop {
   display: block;
   width: 100%;
